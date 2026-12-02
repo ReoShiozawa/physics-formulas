@@ -1,0 +1,166 @@
+'use strict';
+const subjects = {
+  mechanics: ['力学', '運動と力、エネルギーの関係', '01'],
+  waves: ['波動', '波・音・光の性質', '02'],
+  thermodynamics: ['熱力学', '熱とエネルギーのやりとり', '03'],
+  electricity: ['電磁気', '電気と磁気のつながり', '04'],
+  atomic: ['原子物理', '光と物質のミクロな世界', '05'],
+  constants: ['物理定数', '計算に使う値と単位', 'REF']
+};
+// 単元の導入。公式・例題の本文は index.html に保持する。
+const introductions = [
+  '時間とともに速度がどう変わるかを考えます。加速度が一定の直線運動で使う公式です。まず正の向きを決めましょう。',
+  '物体にはたらく力を図に描き、その合力と加速度を結びつけます。F = ma の F は、1つの力ではなく合力です。',
+  '速さと高さの関係を、エネルギーから考えます。力学的エネルギーの保存は、摩擦などによる損失がない場合に使います。',
+  '衝突の前後を比べるときに役立ちます。系への外力の力積が無視できるとき、全運動量が保存されます。速度の符号に注意。',
+  '速さが一定でも、進む向きが変われば加速度があります。向心力は、中心方向にはたらく合力のことです。',
+  '質量をもつ物体どうしが引き合う力を考えます。r は中心間の距離。位置エネルギーは無限遠を基準にします。',
+  'つり合いの位置へ戻す力による往復運動です。単振り子の周期の式は、振れ角が十分小さいときの近似です。',
+  '1秒間に繰り返す回数が振動数、1回分の長さが波長です。波の速さと、媒質の各点の動きは区別しましょう。',
+  '音も波の一種です。ドップラー効果は近づくと高く、遠ざかると低く聞こえます。開管・閉管の式では開口端補正を無視します。',
+  '光が曲がる屈折と、波が重なり合う干渉を学びます。角度は境界面の法線から測り、レンズでは距離の符号を確認しましょう。',
+  '温度を変えるために必要な熱量を考えます。温度変化と状態変化は別々に計算し、質量の単位を比熱にそろえましょう。',
+  '気体の圧力・体積・温度をつなぎます。理想気体を仮定し、温度には絶対温度 K を使います。',
+  '受け取った熱が、内部エネルギーと外への仕事に分かれます。ここでは気体が外部にした仕事を正に取ります。',
+  '受け取った熱のうち、仕事に変わった割合です。温度を使うカルノー効率の式では絶対温度 K を使います。',
+  '電荷にはたらく力を、電場や電位で表します。力・電場の向きと、電荷の正負を分けて考えましょう。',
+  '電圧・電流・抵抗の関係を確かめます。直列では電流が共通、並列では各枝の電圧が共通です。',
+  'コンデンサーに蓄えられるエネルギーを考えます。電池につないだままか、切り離したかで一定に保たれる量が変わります。',
+  '電流や動く電荷が磁場から受ける力を考えます。角度 θ は電流（または速度）と磁場のなす角です。',
+  '磁束の変化によって起電力が生まれます。誘導電流の向きは、磁束の変化を妨げる向きです。',
+  '周期的に変化する電流を扱います。最大値と実効値を区別し、周波数 f と角周波数 ω = 2πf の対応を確認しましょう。',
+  'コイルの巻き数で交流の電圧を変えます。ここに示す電圧・電流の関係は損失のない理想変圧器を仮定します。',
+  '光のエネルギーが電子を飛び出させます。光の振動数で光子1個のエネルギーが決まり、仕事関数を超える必要があります。',
+  '光子と電子の衝突で波長が変わる現象です。静止した自由電子との散乱を考え、θ は光子の散乱角です。',
+  '粒子にも波の性質があります。波長は運動量で決まり、p = mv を使う場合は光速より十分遅い運動を考えます。',
+  '電子のエネルギーは飛び飛びの値を取ります。準位の差と、放出・吸収される光子のエネルギーを結びつけます。',
+  '原子核の質量とエネルギー、放射性崩壊を扱います。半減期が1回経過するごとに、未崩壊の原子核数は半分になります。',
+  '位置と運動量の広がりには量子力学的な制約があります。Δ は単なる測定器の誤差ではなく、量のばらつきを表します。',
+  '計算用の代表的な近似値です。問題に指定された値がある場合は、そちらを使いましょう。'
+];
+const $ = id => document.getElementById(id);
+let stored = {};
+try { stored = JSON.parse(localStorage.getItem('physics-learning-v1') || '{}') || {}; } catch {}
+const saved = new Set(Array.isArray(stored.saved) ? stored.saved : []);
+const completed = new Set(Array.isArray(stored.completed) ? stored.completed : []);
+let mode = 'learn';
+let subject = 'mechanics';
+const cards = [...document.querySelectorAll('.formula-card')];
+const records = cards.map((card, index) => {
+  const category = card.closest('.category').id;
+  const ordinal = [...card.parentElement.querySelectorAll('.formula-card')].indexOf(card) + 1;
+  const id = `${category}-${ordinal}`;
+  card.id = id;
+  const heading = card.querySelector('h3');
+  const title = heading.textContent;
+  const first = card.querySelector('.formula p');
+  const preview = first ? `${first.querySelector('strong').textContent}：${first.dataset.expression}` : '主要な定数と単位の早見表';
+  const details = document.createElement('details');
+  details.className = 'unit';
+  const summary = document.createElement('summary');
+  const titleWrap = document.createElement('span');
+  titleWrap.className = 'unit-title';
+  const tag = document.createElement('small');
+  tag.textContent = category === 'constants' ? 'REFERENCE' : `${subjects[category][0]} / ${String(ordinal).padStart(2, '0')}`;
+  titleWrap.append(tag, heading);
+  const previewEl = document.createElement('span');
+  previewEl.className = 'formula-preview'; previewEl.textContent = preview;
+  const status = document.createElement('span'); status.className = 'unit-status';
+  summary.append(titleWrap, previewEl, status);
+  const body = document.createElement('div'); body.className = 'unit-body';
+  const intro = document.createElement('div'); intro.className = 'intro';
+  const introHeading = document.createElement('h4'); introHeading.textContent = '考え方の入り口';
+  const introText = document.createElement('p'); introText.textContent = introductions[index];
+  intro.append(introHeading, introText); body.append(intro);
+  while (card.firstChild) body.append(card.firstChild);
+  const actions = document.createElement('div'); actions.className = 'unit-actions';
+  const save = document.createElement('button');
+  const done = document.createElement('button');
+  const link = document.createElement('a'); link.href = `#${id}`; link.textContent = 'この単元へのリンク';
+  const next = document.createElement('button'); next.textContent = '次の単元へ';
+  const refresh = () => {
+    save.textContent = saved.has(id) ? '保存済み' : '復習用に保存';
+    save.setAttribute('aria-pressed', String(saved.has(id)));
+    done.textContent = completed.has(id) ? '✓ 確認済み' : '確認済みにする';
+    done.setAttribute('aria-pressed', String(completed.has(id)));
+    status.textContent = completed.has(id) ? '確認済み' : details.open ? '閉じる' : '開く';
+  };
+  save.addEventListener('click', () => { saved.has(id) ? saved.delete(id) : saved.add(id); refresh(); persist(); render(); });
+  done.addEventListener('click', () => { completed.has(id) ? completed.delete(id) : completed.add(id); refresh(); persist(); render(); });
+  next.addEventListener('click', () => { const target = records[index + 1]; if (target) location.hash = target.id; });
+  const formula = body.querySelector('.formula');
+  if (formula) {
+    const copy = document.createElement('button'); copy.textContent = '公式をコピー';
+    const feedback = document.createElement('span'); feedback.setAttribute('role', 'status');
+    copy.addEventListener('click', async () => {
+      try { const lines = [...formula.querySelectorAll('p')].map(row =>
+        `${row.querySelector('strong').textContent}：${row.dataset.expression}`);
+      await navigator.clipboard.writeText(lines.join('\n')); feedback.textContent = 'コピーしました'; }
+      catch { feedback.textContent = 'コピーできませんでした。公式を選択してコピーしてください。'; }
+    });
+    actions.append(copy, feedback);
+  }
+  details.addEventListener('toggle', () => { if (!completed.has(id)) status.textContent = details.open ? '閉じる' : '開く'; });
+  actions.append(save);
+  if (category !== 'constants') actions.append(done);
+  actions.append(link);
+  if (index < cards.length - 2) actions.append(next);
+  body.append(actions); details.append(summary, body); card.append(details); refresh();
+  return { card, id, category, details, title, search: `${title} ${body.textContent} ${[...body.querySelectorAll('[data-expression]')].map(row => row.dataset.expression).join(' ')}`.normalize('NFKC').toLowerCase() };
+});
+const nav = $('subject-nav');
+for (const [id, name] of [['all', 'すべての分野'], ...Object.entries(subjects).map(([id, info]) => [id, info[0]])]) {
+  const button = document.createElement('button');
+  button.dataset.subject = id;
+  const label = document.createElement('span'); label.textContent = name;
+  const count = document.createElement('span'); count.textContent = records.filter(r => id === 'all' || r.category === id).length;
+  button.append(label, count);
+  button.addEventListener('click', () => { subject = id; render(); $('library').scrollIntoView({block:'start'}); });
+  nav.append(button);
+}
+function persist() {
+  try { localStorage.setItem('physics-learning-v1', JSON.stringify({saved:[...saved], completed:[...completed]})); }
+  catch { $('library-hint').textContent = 'ブラウザに保存できないため、今回の閲覧中のみ記録します。'; }
+}
+function render() {
+  const words = $('search').value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let visible = 0;
+  records.forEach(r => {
+    r.card.hidden = !((subject === 'all' || r.category === subject) && words.every(w => r.search.includes(w)) && (!$('saved-only').checked || saved.has(r.id)) && (!$('unfinished-only').checked || (r.category !== 'constants' && !completed.has(r.id))));
+    if (!r.card.hidden) visible++;
+  });
+  document.querySelectorAll('.category').forEach(s => { s.hidden = ![...s.querySelectorAll('.formula-card')].some(c => !c.hidden); });
+  document.querySelectorAll('[data-subject]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.subject === subject)); });
+  document.querySelectorAll('[data-mode]').forEach(b => { const active = b.dataset.mode === mode; b.setAttribute('aria-pressed', String(active)); b.querySelector('.mode-indicator').textContent = active ? '選択中' : ''; });
+  document.body.dataset.mode = mode;
+  $('how-to').hidden = mode !== 'learn';
+  $('library-title').textContent = subject === 'all' ? 'すべての公式・単元' : `${subjects[subject][0]}${mode === 'learn' && subject !== 'constants' ? 'を学ぶ' : 'の公式・資料'}`;
+  $('result-count').textContent = `${visible} / ${records.length} 件`;
+  $('empty-state').hidden = visible !== 0;
+  $('saved-count').textContent = records.filter(r => saved.has(r.id)).length;
+  const total = records.filter(r => r.category !== 'constants' && completed.has(r.id)).length;
+  $('progress-label').textContent = `${total} / 27 単元を確認済み`;
+  $('progress').value = total;
+}
+function reset() { subject = 'all'; $('search').value = ''; $('saved-only').checked = false; $('unfinished-only').checked = false; render(); }
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); }));
+$('search').addEventListener('input', () => { if ($('search').value.trim()) subject = 'all'; render(); });
+$('clear-search').addEventListener('click', () => { $('search').value = ''; render(); $('search').focus(); });
+['saved-only','unfinished-only'].forEach(id => $(id).addEventListener('change', render));
+$('reset-filters').addEventListener('click', reset);
+$('empty-reset').addEventListener('click', reset);
+$('saved-top').addEventListener('click', () => { reset(); mode = 'review'; $('saved-only').checked = true; render(); $('library').scrollIntoView(); $('library').focus({preventScroll:true}); });
+function openHash() {
+  const id = location.hash.slice(1);
+  const r = records.find(r => r.id === id);
+  if (r) { reset(); subject = r.category; r.details.open = true; render(); r.card.scrollIntoView({block:'start'}); r.details.querySelector('summary').focus({preventScroll:true}); }
+  else if (subjects[id]) { reset(); subject = id; render(); $('library').scrollIntoView(); }
+  else if (id === 'home') { reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); }
+  else if (id === 'how-to') { mode = 'learn'; render(); }
+}
+window.addEventListener('hashchange', openHash);
+let printState;
+window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => { d.open = true; }); });
+window.addEventListener('afterprint', () => { printState?.forEach(([d, open]) => { d.open = open; }); });
+$('print-button').addEventListener('click', () => window.print());
+render(); openHash();
