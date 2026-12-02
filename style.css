@@ -92,3 +92,18 @@
 #practice-question { font-size: 1.25rem; margin: .8rem 0 1.25rem; }
 #practice-answer { padding: 1rem; background: var(--light); margin-bottom: 1rem; }
 #practice-start, #practice-good, #practice-reveal { background: var(--green); color: white; }
+
+@media (min-width: 1000px) {
+    .mode-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+#advanced { scroll-margin-top: 1rem; }
+#advanced-scope, .derivation small { color: var(--muted); font-size: .875rem; }
+.derivation { margin: .75rem 0; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.derivation > summary { padding: .85rem 1rem; color: var(--green); }
+.derivation strong { display: block; color: var(--ink); }
+.derivation-body { border-top: 1px solid var(--line); padding: 1rem; max-width: 52rem; line-height: 1.95; }
+.derivation ol { padding-inline-start: 1.8rem; }
+.derivation li { padding-inline-start: .3rem; margin: .75rem 0; }
+.derivation li::marker { color: var(--green); font-weight: bold; }
+.derivation-body details { background: var(--light); padding: .65rem 1rem; margin-top: .5rem; border-radius: 6px; }
+.derivation math { font-size: 1.1em; }

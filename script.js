@@ -121,7 +121,7 @@ for (const [id, name] of [['all', 'すべての分野'], ...Object.entries(subje
   const label = document.createElement('span'); label.textContent = name;
   const count = document.createElement('span'); count.textContent = records.filter(r => id === 'all' || r.category === id).length;
   button.append(label, count);
-  button.addEventListener('click', () => { subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'review' ? $('practice') : $('library')).scrollIntoView({block:'start'}); });
+  button.addEventListener('click', () => { subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'advanced' ? $('advanced') : mode === 'review' ? $('practice') : $('library')).scrollIntoView({block:'start'}); });
   nav.append(button);
 }
 function persist() {
@@ -141,20 +141,27 @@ function render() {
   document.body.dataset.mode = mode;
   $('how-to').hidden = mode !== 'learn';
   const reviewing = mode === 'review';
+  const deriving = mode === 'advanced';
+  $('advanced').hidden = !deriving;
+  if (deriving) {
+    const lessons = [...document.querySelectorAll('.derivation')];
+    lessons.forEach(lesson => { lesson.hidden = subject !== 'all' && lesson.dataset.field !== subject; });
+    $('advanced-scope').textContent = (subjects[subject]?.[0] || '全分野') + ' · ' + lessons.filter(lesson => !lesson.hidden).length + ' テーマ';
+  }
   $('practice').hidden = !reviewing;
-  $('library').hidden = reviewing;
-  $('catalog').hidden = reviewing;
+  $('library').hidden = reviewing || deriving;
+  $('catalog').hidden = reviewing || deriving;
   if (reviewing) preparePractice();
   $('library-title').textContent = subject === 'all' ? 'すべての公式・単元' : `${subjects[subject][0]}${mode === 'learn' && subject !== 'constants' ? 'を学ぶ' : 'の公式・資料'}`;
   $('result-count').textContent = `${visible} / ${records.length} 件`;
-  $('empty-state').hidden = visible !== 0 || reviewing;
+  $('empty-state').hidden = visible !== 0 || reviewing || deriving;
   $('saved-count').textContent = records.filter(r => saved.has(r.id)).length;
   const total = records.filter(r => r.category !== 'constants' && completed.has(r.id)).length;
   $('progress-label').textContent = `${total} / 27 単元を確認済み`;
   $('progress').value = total;
 }
 function reset() { subject = 'all'; $('search').value = ''; $('saved-only').checked = false; $('unfinished-only').checked = false; render(); }
-document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); if (mode === 'review') $('practice').scrollIntoView({block:'start'}); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); if (mode !== 'learn') $(mode === 'advanced' ? 'advanced' : 'practice').scrollIntoView({block:'start'}); }));
 $('search').addEventListener('input', () => { if ($('search').value.trim()) subject = 'all'; render(); });
 $('clear-search').addEventListener('click', () => { $('search').value = ''; render(); $('search').focus(); });
 ['saved-only','unfinished-only'].forEach(id => $(id).addEventListener('change', render));
@@ -165,7 +172,7 @@ function openHash() {
   const id = location.hash.slice(1);
   const r = records.find(r => r.id === id);
   if (r) { mode = 'learn'; reset(); subject = r.category; r.details.open = true; render(); r.card.scrollIntoView({block:'start'}); r.details.querySelector('summary').focus({preventScroll:true}); }
-  else if (subjects[id]) { mode = 'learn'; reset(); subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'review' ? $('practice') : $('library')).scrollIntoView(); }
+  else if (subjects[id]) { mode = 'learn'; reset(); subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'advanced' ? $('advanced') : mode === 'review' ? $('practice') : $('library')).scrollIntoView(); }
   else if (id === 'home') { reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); }
   else if (id === 'how-to') { mode = 'learn'; render(); }
 }
