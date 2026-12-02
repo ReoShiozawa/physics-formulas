@@ -17,7 +17,7 @@
     <aside class="sidebar" aria-label="分野と学習状況">
         <p class="nav-label">学ぶ分野</p>
         <nav id="subject-nav" aria-label="分野を選ぶ"></nav>
-        <div class="progress-box"><p>自分のペースで、一歩ずつ。</p><strong id="progress-label">0 / 27 単元を確認済み</strong><progress id="progress" max="27" value="0"></progress><small>保存・確認済みはこのブラウザに記録されます。</small></div>
+        <div class="progress-box"><p>学習の進み具合</p><strong id="progress-label">0 / 27 単元を確認済み</strong><progress id="progress" max="27" value="0"></progress><small>保存・確認済みはこのブラウザに記録されます。</small></div>
         <a class="sidebar-help" href="#how-to">このサイトの使い方</a>
     </aside>
     <main id="home">
@@ -26,7 +26,7 @@
             <button class="mode-card" data-mode="learn" aria-pressed="true"><span class="mode-icon">入門</span><span><strong>基礎から順番に学ぶ</strong><small>考え方をつかんで、例題で確かめる</small></span><span class="mode-indicator">選択中</span></button>
             <button class="mode-card" data-mode="review" aria-pressed="false"><span class="mode-icon">復習</span><span><strong>公式をすばやく確認する</strong><small>検索・分野別一覧から、必要な公式へ</small></span><span class="mode-indicator"></span></button>
         </div>
-        <section id="how-to" class="learning-guide"><strong>まずは、力学から。</strong><p>「何を求めるか」を確認し、記号の意味、公式、例題の順に読みましょう。解けた単元は「確認済み」にすると、続きがわかります。</p><div class="steps"><span>考え方をつかむ</span><span>公式と記号を読む</span><span>例題で確かめる</span></div></section>
+        <section id="how-to" class="learning-guide"><strong>初めて学ぶ人へ</strong><p>「何を求めるか」を確認し、記号の意味、公式、例題の順に読みましょう。解けた単元は「確認済み」にすると、続きがわかります。</p><a class="start-example" href="#mechanics-1">等加速度運動の公式・例題を開く</a><div class="steps"><span>考え方をつかむ</span><span>公式と記号を読む</span><span>例題で確かめる</span></div></section>
         <section class="library-tools" id="library" tabindex="-1">
             <div class="section-heading"><div><h2 id="library-title">力学を学ぶ</h2></div><span id="result-count" role="status" aria-live="polite"></span></div>
             <label class="search-label" for="search">公式・単元を検索</label><div class="search-row"><input id="search" type="search" placeholder="例：運動方程式、波長、コンデンサー" autocomplete="off"><button id="clear-search">クリア</button></div>
@@ -42,10 +42,10 @@
             <div class="formula-card">
                 <h3>等加速度運動</h3>
                 <div class="formula">
-                    <p data-expression="v = v₀ + at"><strong>速度</strong><span class="equation">v = v₀ + at</span></p>
-                    <p data-expression="x = v₀t + ½at²"><strong>変位</strong><span class="equation">x = v₀t + <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>at²</span></p>
-                    <p data-expression="v² - v₀² = 2ax"><strong>速度と変位</strong><span class="equation">v² - v₀² = 2ax</span></p>
-                    <p data-expression="v̄ = (v₀ + v)/2"><strong>平均速度</strong><span class="equation">v̄ = <math aria-label="(v₀ + v)/2"><mfrac><mrow><mi>v₀ + v</mi></mrow><mi>2</mi></mfrac></math></span></p>
+                    <p data-expression="v = v₀ + at"><strong>速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">v=v_0+at</annotation></semantics></math></span></p>
+                    <p data-expression="x = v₀t + ½at²"><strong>変位</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x=v_0t+\frac12at^2</annotation></semantics></math></span></p>
+                    <p data-expression="v² - v₀² = 2ax"><strong>速度と変位</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>2</mn><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">v^2-v_0^2=2ax</annotation></semantics></math></span></p>
+                    <p data-expression="v̄ = (v₀ + v)/2"><strong>平均速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\bar v=\frac{v_0+v}{2}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>v: 速度、v₀: 初速度、a: 加速度、t: 時間、x: 変位</p>
@@ -70,10 +70,10 @@
             <div class="formula-card">
                 <h3>運動の法則</h3>
                 <div class="formula">
-                    <p data-expression="F = ma"><strong>運動方程式</strong><span class="equation">F = ma</span></p>
-                    <p data-expression="F&#x27; = -ma"><strong>慣性力</strong><span class="equation">F' = -ma</span></p>
-                    <p data-expression="F₁₂ = -F₂₁"><strong>作用反作用</strong><span class="equation">F₁₂ = -F₂₁</span></p>
-                    <p data-expression="F = μN (μ: 摩擦係数、N: 垂直抗力)"><strong>摩擦力</strong><span class="equation">F = μN (μ: 摩擦係数、N: 垂直抗力)</span></p>
+                    <p data-expression="F = ma"><strong>運動方程式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">F=ma</annotation></semantics></math></span></p>
+                    <p data-expression="F&#x27; = -ma"><strong>慣性力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>=</mo><mi>−</mi><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">F&#39;=-ma</annotation></semantics></math></span></p>
+                    <p data-expression="F₁₂ = -F₂₁"><strong>作用反作用</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>12</mn></msub><mo>=</mo><mi>−</mi><msub><mi>F</mi><mn>21</mn></msub></mrow><annotation encoding="application/x-tex">F_{12}=-F_{21}</annotation></semantics></math></span></p>
+                    <p data-expression="F = μN (μ: 摩擦係数、N: 垂直抗力)"><strong>摩擦力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>μ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">F=\mu N</annotation></semantics></math><small class="condition">動摩擦力、または最大静止摩擦力。</small></span></p>
                 </div>
                 <div class="variables">
                     <p>F: 力、m: 質量、a: 加速度</p>
@@ -96,12 +96,12 @@
             <div class="formula-card">
                 <h3>仕事とエネルギー</h3>
                 <div class="formula">
-                    <p data-expression="W = Fx cos θ"><strong>仕事</strong><span class="equation">W = Fx cos θ</span></p>
-                    <p data-expression="K = ½mv²"><strong>運動エネルギー</strong><span class="equation">K = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>mv²</span></p>
-                    <p data-expression="U = mgh"><strong>位置エネルギー(重力)</strong><span class="equation">U = mgh</span></p>
-                    <p data-expression="U = ½kx²"><strong>位置エネルギー(弾性)</strong><span class="equation">U = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>kx²</span></p>
-                    <p data-expression="K + U = 一定"><strong>力学的エネルギー保存</strong><span class="equation">K + U = 一定</span></p>
-                    <p data-expression="P = W/t = Fv"><strong>仕事率</strong><span class="equation">P = <math aria-label="W/t"><mfrac><mrow><mi>W</mi></mrow><mi>t</mi></mfrac></math> = Fv</span></p>
+                    <p data-expression="W = Fx cos θ"><strong>仕事</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>F</mi><mi>x</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">W=Fx\cos\theta</annotation></semantics></math></span></p>
+                    <p data-expression="K = ½mv²"><strong>運動エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K=\frac12mv^2</annotation></semantics></math></span></p>
+                    <p data-expression="U = mgh"><strong>位置エネルギー(重力)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">U=mgh</annotation></semantics></math></span></p>
+                    <p data-expression="U = ½kx²"><strong>位置エネルギー(弾性)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=\frac12kx^2</annotation></semantics></math></span></p>
+                    <p data-expression="K + U = 一定"><strong>力学的エネルギー保存</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>+</mo><mi>U</mi><mo>=</mo><mtext mathvariant="normal">一定</mtext></mrow><annotation encoding="application/x-tex">K+U=\text{一定}</annotation></semantics></math></span></p>
+                    <p data-expression="P = W/t = Fv"><strong>仕事率</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>W</mi><mi>t</mi></mfrac><mo>=</mo><mi>F</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">P=\frac Wt=Fv</annotation></semantics></math><small class="condition">Fv は力と速度が同じ向きのとき。</small></span></p>
                 </div>
                 <div class="variables">
                     <p>W: 仕事、F: 力、x: 変位、θ: 角度、K: 運動エネルギー、U: 位置エネルギー、h: 高さ、P: 仕事率、k: ばね定数</p>
@@ -128,10 +128,10 @@
             <div class="formula-card">
                 <h3>運動量と力積</h3>
                 <div class="formula">
-                    <p data-expression="p = mv"><strong>運動量</strong><span class="equation">p = mv</span></p>
-                    <p data-expression="I = Ft = Δp"><strong>力積</strong><span class="equation">I = Ft = Δp</span></p>
-                    <p data-expression="m₁v₁ + m₂v₂ = m₁v₁&#x27; + m₂v₂&#x27;"><strong>運動量保存則</strong><span class="equation">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</span></p>
-                    <p data-expression="e = -(v₁&#x27; - v₂&#x27;)/(v₁ - v₂)"><strong>反発係数</strong><span class="equation">e = -(v₁' - v₂')/(v₁ - v₂)</span></p>
+                    <p data-expression="p = mv"><strong>運動量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>m</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">p=mv</annotation></semantics></math></span></p>
+                    <p data-expression="I = FΔt = Δp"><strong>力積</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>F</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">I=F\Delta t=\Delta p</annotation></semantics></math></span></p>
+                    <p data-expression="m₁v₁ + m₂v₂ = m₁v₁&#x27; + m₂v₂&#x27;"><strong>運動量保存則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><msubsup><mi>v</mi><mn>1</mn><mo>′</mo></msubsup><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msubsup><mi>v</mi><mn>2</mn><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">m_1v_1+m_2v_2=m_1v&#39;_1+m_2v&#39;_2</annotation></semantics></math></span></p>
+                    <p data-expression="e = -(v₁&#x27; - v₂&#x27;)/(v₁ - v₂)"><strong>反発係数</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>−</mi><mfrac><mrow><msubsup><mi>v</mi><mn>1</mn><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>v</mi><mn>2</mn><mo>′</mo></msubsup></mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">e=-\frac{v&#39;_1-v&#39;_2}{v_1-v_2}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>p: 運動量、I: 力積、e: 反発係数 (完全弾性衝突: e=1、完全非弾性衝突: e=0)</p>
@@ -157,11 +157,11 @@
             <div class="formula-card">
                 <h3>円運動</h3>
                 <div class="formula">
-                    <p data-expression="ω = θ/t = 2π/T = 2πf"><strong>角速度</strong><span class="equation">ω = <math aria-label="θ/t"><mfrac><mrow><mi>θ</mi></mrow><mi>t</mi></mfrac></math> = <math aria-label="2π/T"><mfrac><mrow><mi>2π</mi></mrow><mi>T</mi></mfrac></math> = 2πf</span></p>
-                    <p data-expression="v = rω"><strong>速度</strong><span class="equation">v = rω</span></p>
-                    <p data-expression="T = 2πr/v"><strong>周期</strong><span class="equation">T = <math aria-label="2πr/v"><mfrac><mrow><mi>2πr</mi></mrow><mi>v</mi></mfrac></math></span></p>
-                    <p data-expression="a = v²/r = rω²"><strong>向心加速度</strong><span class="equation">a = <math aria-label="v²/r"><mfrac><mrow><mi>v²</mi></mrow><mi>r</mi></mfrac></math> = rω²</span></p>
-                    <p data-expression="F = mv²/r = mrω²"><strong>向心力</strong><span class="equation">F = <math aria-label="mv²/r"><mfrac><mrow><mi>mv²</mi></mrow><mi>r</mi></mfrac></math> = mrω²</span></p>
+                    <p data-expression="ω = θ/t = 2π/T = 2πf"><strong>角速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mfrac><mi>θ</mi><mi>t</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\omega=\frac{\theta}{t}=\frac{2\pi}{T}=2\pi f</annotation></semantics></math></span></p>
+                    <p data-expression="v = rω"><strong>速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>r</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">v=r\omega</annotation></semantics></math></span></p>
+                    <p data-expression="T = 2πr/v"><strong>周期</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">T=\frac{2\pi r}{v}</annotation></semantics></math></span></p>
+                    <p data-expression="a = v²/r = rω²"><strong>向心加速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mi>r</mi></mfrac><mo>=</mo><mi>r</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a=\frac{v^2}{r}=r\omega^2</annotation></semantics></math></span></p>
+                    <p data-expression="F = mv²/r = mrω²"><strong>向心力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac><mo>=</mo><mi>m</mi><mi>r</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F=\frac{mv^2}{r}=mr\omega^2</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>ω: 角速度、r: 半径、T: 周期、f: 振動数(Hz)</p>
@@ -186,10 +186,10 @@
             <div class="formula-card">
                 <h3>万有引力</h3>
                 <div class="formula">
-                    <p data-expression="F = G(Mm/r²)"><strong>万有引力</strong><span class="equation">F = G(Mm/r²)</span></p>
-                    <p data-expression="g = GM/R²"><strong>重力加速度</strong><span class="equation">g = <math aria-label="GM/R²"><mfrac><mrow><mi>GM</mi></mrow><mi>R²</mi></mfrac></math></span></p>
-                    <p data-expression="v = √(GM/R)"><strong>第一宇宙速度</strong><span class="equation">v = √(<math aria-label="GM/R"><mfrac><mrow><mi>GM</mi></mrow><mi>R</mi></mfrac></math>)</span></p>
-                    <p data-expression="U = -GMm/r"><strong>位置エネルギー</strong><span class="equation">U = -<math aria-label="GMm/r"><mfrac><mrow><mi>GMm</mi></mrow><mi>r</mi></mfrac></math></span></p>
+                    <p data-expression="F = G(Mm/r²)"><strong>万有引力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><mi>M</mi><mi>m</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">F=G\frac{Mm}{r^2}</annotation></semantics></math></span></p>
+                    <p data-expression="g = GM/R²"><strong>重力加速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msup><mi>R</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">g=\frac{GM}{R^2}</annotation></semantics></math></span></p>
+                    <p data-expression="v = √(GM/R)"><strong>第一宇宙速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>R</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v=\sqrt{\frac{GM}{R}}</annotation></semantics></math></span></p>
+                    <p data-expression="U = -GMm/r"><strong>位置エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">U=-\frac{GMm}{r}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>G: 万有引力定数(6.67×10⁻¹¹ N·m²/kg²)、M: 天体の質量、R: 天体の半径、m: 物体の質量</p>
@@ -213,13 +213,13 @@
             <div class="formula-card">
                 <h3>単振動</h3>
                 <div class="formula">
-                    <p data-expression="x = A sin(ωt + φ)"><strong>変位</strong><span class="equation">x = A sin(ωt + φ)</span></p>
-                    <p data-expression="v = Aω cos(ωt + φ)"><strong>速度</strong><span class="equation">v = Aω cos(ωt + φ)</span></p>
-                    <p data-expression="a = -Aω² sin(ωt + φ) = -ω²x"><strong>加速度</strong><span class="equation">a = -Aω² sin(ωt + φ) = -ω²x</span></p>
-                    <p data-expression="T = 2π/ω"><strong>周期</strong><span class="equation">T = <math aria-label="2π/ω"><mfrac><mrow><mi>2π</mi></mrow><mi>ω</mi></mfrac></math></span></p>
-                    <p data-expression="T = 2π√(m/k)"><strong>ばね振り子</strong><span class="equation">T = 2π√(m/k)</span></p>
-                    <p data-expression="T = 2π√(l/g)"><strong>単振り子</strong><span class="equation">T = 2π√(l/g)</span></p>
-                    <p data-expression="E = ½kA²"><strong>力学的エネルギー</strong><span class="equation">E = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>kA²</span></p>
+                    <p data-expression="x = A sin(ωt + φ)"><strong>変位</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>A</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=A\sin(\omega t+\phi)</annotation></semantics></math></span></p>
+                    <p data-expression="v = Aω cos(ωt + φ)"><strong>速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>A</mi><mi>ω</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=A\omega\cos(\omega t+\phi)</annotation></semantics></math></span></p>
+                    <p data-expression="a = -Aω² sin(ωt + φ) = -ω²x"><strong>加速度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mi>A</mi><msup><mi>ω</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msup><mi>ω</mi><mn>2</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">a=-A\omega^2\sin(\omega t+\phi)=-\omega^2x</annotation></semantics></math></span></p>
+                    <p data-expression="T = 2π/ω"><strong>周期</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>ω</mi></mfrac></mrow><annotation encoding="application/x-tex">T=\frac{2\pi}{\omega}</annotation></semantics></math></span></p>
+                    <p data-expression="T = 2π√(m/k)"><strong>ばね振り子</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>m</mi><mi>k</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">T=2\pi\sqrt{\frac mk}</annotation></semantics></math></span></p>
+                    <p data-expression="T = 2π√(l/g)"><strong>単振り子</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>l</mi><mi>g</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">T=2\pi\sqrt{\frac lg}</annotation></semantics></math></span></p>
+                    <p data-expression="E = ½kA²"><strong>力学的エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E=\frac12kA^2</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>A: 振幅、ω: 角振動数、φ: 初期位相、k: ばね定数、l: 振り子の長さ</p>
@@ -249,10 +249,10 @@
             <div class="formula-card">
                 <h3>波の基本式</h3>
                 <div class="formula">
-                    <p data-expression="v = fλ"><strong>波の速さ</strong><span class="equation">v = fλ</span></p>
-                    <p data-expression="y = A sin(2π(t/T - x/λ))"><strong>波の式</strong><span class="equation">y = A sin(2π(t/T - x/λ))</span></p>
-                    <p data-expression="y = A sin(ωt - kx)"><strong>波の式(別表記)</strong><span class="equation">y = A sin(ωt - kx)</span></p>
-                    <p data-expression="k = 2π/λ"><strong>波数</strong><span class="equation">k = <math aria-label="2π/λ"><mfrac><mrow><mi>2π</mi></mrow><mi>λ</mi></mfrac></math></span></p>
+                    <p data-expression="v = fλ"><strong>波の速さ</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">v=f\lambda</annotation></semantics></math></span></p>
+                    <p data-expression="y = A sin(2π(t/T - x/λ))"><strong>波の式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>t</mi><mi>T</mi></mfrac><mo>−</mo><mfrac><mi>x</mi><mi>λ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=A\sin 2\pi\left(\frac tT-\frac x\lambda\right)</annotation></semantics></math></span></p>
+                    <p data-expression="y = A sin(ωt - kx)"><strong>波の式(別表記)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>k</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=A\sin(\omega t-kx)</annotation></semantics></math></span></p>
+                    <p data-expression="k = 2π/λ"><strong>波数</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">k=\frac{2\pi}{\lambda}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>v: 波の速さ、f: 振動数、λ: 波長、A: 振幅、k: 波数(=2π/λ)、T: 周期</p>
@@ -275,11 +275,11 @@
             <div class="formula-card">
                 <h3>音波</h3>
                 <div class="formula">
-                    <p data-expression="v = 331.5 + 0.6t [m/s]"><strong>音速(気体中)</strong><span class="equation">v = 331.5 + 0.6t [m/s]</span></p>
-                    <p data-expression="f&#x27; = f(v ± v₀)/(v ∓ vₛ)"><strong>ドップラー効果</strong><span class="equation">f' = f(v ± v₀)/(v ∓ vₛ)</span></p>
-                    <p data-expression="f_beat = |f₁ - f₂|"><strong>うなり</strong><span class="equation">f_beat = |f₁ - f₂|</span></p>
-                    <p data-expression="l = n(λ/2) (n=1,2,3,...)"><strong>開管の共鳴</strong><span class="equation">l = n(λ/2) (n=1,2,3,...)</span></p>
-                    <p data-expression="l = (2n-1)(λ/4) (n=1,2,3,...)"><strong>閉管の共鳴</strong><span class="equation">l = (2n-1)(λ/4) (n=1,2,3,...)</span></p>
+                    <p data-expression="v = 331.5 + 0.6t [m/s]"><strong>音速(気体中)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>331.5</mn><mo>+</mo><mn>0.6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v=331.5+0.6t</annotation></semantics></math><small class="condition">v は m/s、t は気温（℃）。空気中での近似式。</small></span></p>
+                    <p data-expression="f&#x27; = f(v ± v₀)/(v ∓ vₛ)"><strong>ドップラー効果</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>=</mo><mi>f</mi><mfrac><mrow><mi>v</mi><mo>±</mo><msub><mi>v</mi><mn>0</mn></msub></mrow><mrow><mi>v</mi><mo>∓</mo><msub><mi>v</mi><mi mathvariant="normal">s</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">f&#39;=f\frac{v\pm v_0}{v\mp v_{\mathrm s}}</annotation></semantics></math></span></p>
+                    <p data-expression="f_B = |f₁ - f₂|"><strong>うなり</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi mathvariant="normal">B</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">f_{\mathrm B}=|f_1-f_2|</annotation></semantics></math></span></p>
+                    <p data-expression="l = n(λ/2) (n=1,2,3,...)"><strong>開管の共鳴</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mi>n</mi><mfrac><mi>λ</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">l=n\frac{\lambda}{2}</annotation></semantics></math><small class="condition">n=1,2,3,...</small></span></p>
+                    <p data-expression="l = (2n-1)(λ/4) (n=1,2,3,...)"><strong>閉管の共鳴</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mfrac><mi>λ</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">l=(2n-1)\frac{\lambda}{4}</annotation></semantics></math><small class="condition">n=1,2,3,...</small></span></p>
                 </div>
                 <div class="variables">
                     <p>t: 気温[℃]、v₀: 観測者の速度、vₛ: 音源の速度、±: 近づく時+/遠ざかる時-</p>
@@ -304,14 +304,14 @@
             <div class="formula-card">
                 <h3>光波</h3>
                 <div class="formula">
-                    <p data-expression="n = c/v = sin i/sin r"><strong>屈折率</strong><span class="equation">n = c/v = sin i/sin r</span></p>
-                    <p data-expression="sin θc = n₂/n₁ (n₁ &gt; n₂)"><strong>全反射</strong><span class="equation">sin θc = n₂/n₁ (n₁ > n₂)</span></p>
-                    <p data-expression="1/a + 1/b = 1/f"><strong>レンズの式</strong><span class="equation"><math aria-label="1/a"><mfrac><mrow><mi>1</mi></mrow><mi>a</mi></mfrac></math> + <math aria-label="1/b"><mfrac><mrow><mi>1</mi></mrow><mi>b</mi></mfrac></math> = <math aria-label="1/f"><mfrac><mrow><mi>1</mi></mrow><mi>f</mi></mfrac></math></span></p>
-                    <p data-expression="m = b/a = h&#x27;/h"><strong>倍率</strong><span class="equation">m = b/a = h'/h</span></p>
-                    <p data-expression="d sin θ = mλ (m=0,1,2,...)"><strong>回折格子</strong><span class="equation">d sin θ = mλ (m=0,1,2,...)</span></p>
-                    <p data-expression="Δx = mλ"><strong>干渉条件(強め合う)</strong><span class="equation">Δx = mλ</span></p>
-                    <p data-expression="Δx = (m + ½)λ"><strong>干渉条件(弱め合う)</strong><span class="equation">Δx = (m + <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>)λ</span></p>
-                    <p data-expression="Δx = dx/L (x: スリットからの距離、L: スクリーンまでの距離、d: スリット間隔)"><strong>ヤングの実験</strong><span class="equation">Δx = dx/L (x: スリットからの距離、L: スクリーンまでの距離、d: スリット間隔)</span></p>
+                    <p data-expression="n = c/v = sin i/sin r"><strong>屈折率</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mi>c</mi><mi>v</mi></mfrac><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>i</mi></mrow><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">n=\frac cv=\frac{\sin i}{\sin r}</annotation></semantics></math><small class="condition">真空から媒質に入射するとき。</small></span></p>
+                    <p data-expression="sin θc = n₂/n₁ (n₁ &gt; n₂)"><strong>全反射</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><msub><mi>θ</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\sin\theta_{\mathrm c}=\frac{n_2}{n_1}</annotation></semantics></math><small class="condition">n₁ &gt; n₂</small></span></p>
+                    <p data-expression="1/a + 1/b = 1/f"><strong>レンズの式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>b</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac1a+\frac1b=\frac1f</annotation></semantics></math></span></p>
+                    <p data-expression="m = b/a = h&#x27;/h"><strong>倍率</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mi>b</mi><mi>a</mi></mfrac><mo>=</mo><mfrac><msup><mi>h</mi><mo>′</mo></msup><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">m=\frac ba=\frac{h&#39;}h</annotation></semantics></math></span></p>
+                    <p data-expression="d sin θ = mλ (m=0,1,2,...)"><strong>回折格子</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>=</mo><mi>m</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">d\sin\theta=m\lambda</annotation></semantics></math><small class="condition">m=0,1,2,...</small></span></p>
+                    <p data-expression="Δx = mλ"><strong>干渉条件(強め合う)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mi>m</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\Delta x=m\lambda</annotation></semantics></math></span></p>
+                    <p data-expression="Δx = (m + ½)λ"><strong>干渉条件(弱め合う)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\Delta x=\left(m+\frac12\right)\lambda</annotation></semantics></math></span></p>
+                    <p data-expression="Δx = dx/L (x: スリットからの距離、L: スクリーンまでの距離、d: スリット間隔)"><strong>ヤングの実験</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">\Delta x=\frac{dx}{L}</annotation></semantics></math><small class="condition">x: スリットからの距離、L: スクリーンまでの距離、d: スリット間隔</small></span></p>
                 </div>
                 <div class="variables">
                     <p>n: 屈折率、c: 光速、i: 入射角、r: 屈折角、θc: 臨界角、a: 物体距離、b: 像距離、f: 焦点距離、d: 格子定数、h: 物体の高さ、h': 像の高さ</p>
@@ -342,11 +342,11 @@
             <div class="formula-card">
                 <h3>熱量</h3>
                 <div class="formula">
-                    <p data-expression="Q = mcΔT"><strong>熱量</strong><span class="equation">Q = mcΔT</span></p>
-                    <p data-expression="C = mc"><strong>熱容量</strong><span class="equation">C = mc</span></p>
-                    <p data-expression="c = Q/(mΔT)"><strong>比熱</strong><span class="equation">c = <math aria-label="Q/(mΔT)"><mfrac><mrow><mi>Q</mi></mrow><mi>mΔT</mi></mfrac></math></span></p>
-                    <p data-expression="Q = mL"><strong>潜熱</strong><span class="equation">Q = mL</span></p>
-                    <p data-expression="Q₁ + Q₂ = 0 (熱の出入りがない場合)"><strong>熱量保存</strong><span class="equation">Q₁ + Q₂ = 0 (熱の出入りがない場合)</span></p>
+                    <p data-expression="Q = mcΔT"><strong>熱量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><mi>c</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">Q=mc\Delta T</annotation></semantics></math></span></p>
+                    <p data-expression="C = mc"><strong>熱容量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>m</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">C=mc</annotation></semantics></math></span></p>
+                    <p data-expression="c = Q/(mΔT)"><strong>比熱</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mi>Q</mi><mrow><mi>m</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">c=\frac Q{m\Delta T}</annotation></semantics></math></span></p>
+                    <p data-expression="Q = mL"><strong>潜熱</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">Q=mL</annotation></semantics></math></span></p>
+                    <p data-expression="Q₁ + Q₂ = 0 (熱の出入りがない場合)"><strong>熱量保存</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q_1+Q_2=0</annotation></semantics></math><small class="condition">熱の出入りがない場合</small></span></p>
                 </div>
                 <div class="variables">
                     <p>Q: 熱量、m: 質量、c: 比熱、ΔT: 温度変化、C: 熱容量、L: 潜熱</p>
@@ -372,11 +372,11 @@
             <div class="formula-card">
                 <h3>気体の状態方程式</h3>
                 <div class="formula">
-                    <p data-expression="PV = nRT"><strong>理想気体の状態方程式</strong><span class="equation">PV = nRT</span></p>
-                    <p data-expression="PV = NkT"><strong>別表記</strong><span class="equation">PV = NkT</span></p>
-                    <p data-expression="PV = 一定 (T一定)"><strong>ボイルの法則</strong><span class="equation">PV = 一定 (T一定)</span></p>
-                    <p data-expression="V/T = 一定 (P一定)"><strong>シャルルの法則</strong><span class="equation"><math aria-label="V/T"><mfrac><mrow><mi>V</mi></mrow><mi>T</mi></mfrac></math> = 一定 (P一定)</span></p>
-                    <p data-expression="PV/T = 一定"><strong>ボイル・シャルルの法則</strong><span class="equation"><math aria-label="PV/T"><mfrac><mrow><mi>PV</mi></mrow><mi>T</mi></mfrac></math> = 一定</span></p>
+                    <p data-expression="PV = nRT"><strong>理想気体の状態方程式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">PV=nRT</annotation></semantics></math></span></p>
+                    <p data-expression="PV = NkT"><strong>別表記</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>N</mi><mi>k</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">PV=NkT</annotation></semantics></math></span></p>
+                    <p data-expression="PV = 一定 (T一定)"><strong>ボイルの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mtext mathvariant="normal">一定</mtext></mrow><annotation encoding="application/x-tex">PV=\text{一定}</annotation></semantics></math><small class="condition">T一定</small></span></p>
+                    <p data-expression="V/T = 一定 (P一定)"><strong>シャルルの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>V</mi><mi>T</mi></mfrac><mo>=</mo><mtext mathvariant="normal">一定</mtext></mrow><annotation encoding="application/x-tex">\frac VT=\text{一定}</annotation></semantics></math><small class="condition">P一定</small></span></p>
+                    <p data-expression="PV/T = 一定"><strong>ボイル・シャルルの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>P</mi><mi>V</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mtext mathvariant="normal">一定</mtext></mrow><annotation encoding="application/x-tex">\frac{PV}{T}=\text{一定}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>P: 圧力、V: 体積、n: 物質量[mol]、R: 気体定数(8.31 J/(mol·K))、T: 絶対温度[K]、N: 分子数、k: ボルツマン定数(1.38×10⁻²³ J/K)</p>
@@ -401,13 +401,13 @@
             <div class="formula-card">
                 <h3>熱力学第一法則</h3>
                 <div class="formula">
-                    <p data-expression="ΔU = Q - W"><strong>熱力学第一法則</strong><span class="equation">ΔU = Q - W</span></p>
-                    <p data-expression="U = (3/2)nRT"><strong>内部エネルギー(単原子分子)</strong><span class="equation">U = (3/2)nRT</span></p>
-                    <p data-expression="U = (5/2)nRT"><strong>内部エネルギー(二原子分子)</strong><span class="equation">U = (5/2)nRT</span></p>
-                    <p data-expression="Q = nCᵥΔT、W = 0"><strong>定積変化</strong><span class="equation">Q = nCᵥΔT、W = 0</span></p>
-                    <p data-expression="Q = nCₚΔT、W = PΔV"><strong>定圧変化</strong><span class="equation">Q = nCₚΔT、W = PΔV</span></p>
-                    <p data-expression="ΔU = 0、Q = W = nRT ln(V₂/V₁)"><strong>等温変化</strong><span class="equation">ΔU = 0、Q = W = nRT ln(V₂/V₁)</span></p>
-                    <p data-expression="Q = 0、PVᵞ = 一定、TVᵞ⁻¹ = 一定"><strong>断熱変化</strong><span class="equation">Q = 0、PVᵞ = 一定、TVᵞ⁻¹ = 一定</span></p>
+                    <p data-expression="ΔU = Q - W"><strong>熱力学第一法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\Delta U=Q-W</annotation></semantics></math></span></p>
+                    <p data-expression="U = (3/2)nRT"><strong>内部エネルギー(単原子分子)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">U=\frac32nRT</annotation></semantics></math></span></p>
+                    <p data-expression="U = (5/2)nRT"><strong>内部エネルギー(二原子分子)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">U=\frac52nRT</annotation></semantics></math></span></p>
+                    <p data-expression="Q = nCᵥΔT、W = 0"><strong>定積変化</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>V</mi></msub><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q=nC_V\Delta T,\quad W=0</annotation></semantics></math></span></p>
+                    <p data-expression="Q = nCₚΔT、W = PΔV"><strong>定圧変化</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>p</mi></msub><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>W</mi><mo>=</mo><mi>P</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">Q=nC_p\Delta T,\quad W=P\Delta V</annotation></semantics></math></span></p>
+                    <p data-expression="ΔU = 0、Q = W = nRT ln(V₂/V₁)"><strong>等温変化</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>Q</mi><mo>=</mo><mi>W</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta U=0,\quad Q=W=nRT\ln\frac{V_2}{V_1}</annotation></semantics></math><small class="condition">理想気体の準静的な等温変化。</small></span></p>
+                    <p data-expression="Q = 0、PVᵞ = 一定、TVᵞ⁻¹ = 一定"><strong>断熱変化</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>P</mi><msup><mi>V</mi><mi>γ</mi></msup><mo>=</mo><mtext mathvariant="normal">一定</mtext><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><msup><mi>V</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mtext mathvariant="normal">一定</mtext></mrow><annotation encoding="application/x-tex">Q=0,\quad PV^\gamma=\text{一定},\quad TV^{\gamma-1}=\text{一定}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>ΔU: 内部エネルギー変化、Q: 吸収熱量、W: 気体がする仕事、Cᵥ: 定積モル比熱、Cₚ: 定圧モル比熱、γ: 比熱比(Cₚ/Cᵥ)</p>
@@ -432,11 +432,11 @@
             <div class="formula-card">
                 <h3>熱効率</h3>
                 <div class="formula">
-                    <p data-expression="e = W/Qₕ = (Qₕ - Qc)/Qₕ = 1 - Qc/Qₕ"><strong>熱効率</strong><span class="equation">e = W/Qₕ = (Qₕ - Qc)/Qₕ = 1 - Qc/Qₕ</span></p>
-                    <p data-expression="e = 1 - Tc/Tₕ"><strong>カルノーサイクル</strong><span class="equation">e = 1 - Tc/Tₕ</span></p>
+                    <p data-expression="e = W/Q_H = 1 − Q_L/Q_H"><strong>熱効率</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mfrac><mi>W</mi><msub><mi>Q</mi><mi mathvariant="normal">H</mi></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>Q</mi><mi mathvariant="normal">L</mi></msub><msub><mi>Q</mi><mi mathvariant="normal">H</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">e=\frac W{Q_{\mathrm H}}=1-\frac{Q_{\mathrm L}}{Q_{\mathrm H}}</annotation></semantics></math></span></p>
+                    <p data-expression="e = 1 − T_L/T_H"><strong>カルノーサイクル</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi mathvariant="normal">L</mi></msub><msub><mi>T</mi><mi mathvariant="normal">H</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">e=1-\frac{T_{\mathrm L}}{T_{\mathrm H}}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
-                    <p>e: 熱効率、W: 仕事、Qₕ: 高温熱源から吸収した熱量、Qc: 低温熱源に放出した熱量、Tₕ: 高温熱源の温度、Tc: 低温熱源の温度</p>
+                    <p>e: 熱効率、W: 仕事、Q<sub>H</sub>: 高温熱源から吸収した熱量、Q<sub>L</sub>: 低温熱源に放出した熱量、T<sub>H</sub>: 高温熱源の温度、T<sub>L</sub>: 低温熱源の温度</p>
                 </div>
                 <div class="example">
                     <h4>📝 例題</h4>
@@ -445,9 +445,9 @@
                         <summary>解答を見る</summary>
                         <div class="answer">
                             <p><strong>【解答】</strong></p>
-                            <p>与えられた条件: Tₕ = 400 K、Tc = 300 K</p>
+                            <p>与えられた条件: T<sub>H</sub> = 400 K、T<sub>L</sub> = 300 K</p>
                             <p>カルノーサイクルの熱効率:</p>
-                            <p>e = 1 - Tc/Tₕ = 1 - 300/400</p>
+                            <p>e = 1 - T<sub>L</sub>/T<sub>H</sub> = 1 - 300/400</p>
                             <p>e = 1 - 0.75 = 0.25</p>
                             <p>e = <span class="highlight">25%</span></p>
                         </div>
@@ -463,12 +463,12 @@
             <div class="formula-card">
                 <h3>静電気</h3>
                 <div class="formula">
-                    <p data-expression="F = k(q₁q₂/r²)"><strong>クーロンの法則</strong><span class="equation">F = k(q₁q₂/r²)</span></p>
-                    <p data-expression="E = F/q = kQ/r²"><strong>電場</strong><span class="equation">E = F/q = kQ/r²</span></p>
-                    <p data-expression="V = kQ/r"><strong>電位</strong><span class="equation">V = kQ/r</span></p>
-                    <p data-expression="V = W/q = Ed (一様な電場)"><strong>電位差</strong><span class="equation">V = W/q = Ed (一様な電場)</span></p>
-                    <p data-expression="C = Q/V"><strong>電気容量</strong><span class="equation">C = Q/V</span></p>
-                    <p data-expression="C = ε₀S/d"><strong>平行板コンデンサー</strong><span class="equation">C = ε₀S/d</span></p>
+                    <p data-expression="F = k|q₁q₂|/r²"><strong>クーロンの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">F=k\frac{|q_1q_2|}{r^2}</annotation></semantics></math></span></p>
+                    <p data-expression="E = F/q = kQ/r²"><strong>電場</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mi>F</mi><mi>q</mi></mfrac><mo>=</mo><mi>k</mi><mfrac><mi>Q</mi><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">E=\frac Fq=k\frac Q{r^2}</annotation></semantics></math></span></p>
+                    <p data-expression="V = kQ/r"><strong>電位</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>k</mi><mfrac><mi>Q</mi><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">V=k\frac Qr</annotation></semantics></math></span></p>
+                    <p data-expression="V = W/q = Ed (一様な電場)"><strong>電位差</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mi>W</mi><mi>q</mi></mfrac><mo>=</mo><mi>E</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">V=\frac Wq=Ed</annotation></semantics></math><small class="condition">一様な電場</small></span></p>
+                    <p data-expression="C = Q/V"><strong>電気容量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mi>Q</mi><mi>V</mi></mfrac></mrow><annotation encoding="application/x-tex">C=\frac QV</annotation></semantics></math></span></p>
+                    <p data-expression="C = ε₀S/d"><strong>平行板コンデンサー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mn>0</mn></msub><mi>S</mi></mrow><mi>d</mi></mfrac></mrow><annotation encoding="application/x-tex">C=\frac{\varepsilon_0S}{d}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>k: クーロン定数(9.0×10⁹ N·m²/C²)、q: 電荷、E: 電場、V: 電位、C: 電気容量、ε₀: 真空の誘電率(8.85×10⁻¹² F/m)、S: 極板の面積、d: 極板間隔</p>
@@ -493,14 +493,14 @@
             <div class="formula-card">
                 <h3>直流回路</h3>
                 <div class="formula">
-                    <p data-expression="V = IR"><strong>オームの法則</strong><span class="equation">V = IR</span></p>
-                    <p data-expression="R = R₁ + R₂ + ..."><strong>抵抗の直列接続</strong><span class="equation">R = R₁ + R₂ + ...</span></p>
-                    <p data-expression="1/R = 1/R₁ + 1/R₂ + ..."><strong>抵抗の並列接続</strong><span class="equation">1/R = 1/R₁ + 1/R₂ + ...</span></p>
-                    <p data-expression="P = VI = I²R = V²/R"><strong>電力</strong><span class="equation">P = VI = I²R = V²/R</span></p>
-                    <p data-expression="Q = VIt = I²Rt = V²t/R"><strong>ジュール熱</strong><span class="equation">Q = VIt = I²Rt = V²t/R</span></p>
-                    <p data-expression="R = ρl/S"><strong>抵抗率</strong><span class="equation">R = ρl/S</span></p>
-                    <p data-expression="ΣI = 0 (節点での電流)"><strong>キルヒホッフの第1法則</strong><span class="equation">ΣI = 0 (節点での電流)</span></p>
-                    <p data-expression="ΣV = 0 (閉回路での電圧)"><strong>キルヒホッフの第2法則</strong><span class="equation">ΣV = 0 (閉回路での電圧)</span></p>
+                    <p data-expression="V = IR"><strong>オームの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V=IR</annotation></semantics></math></span></p>
+                    <p data-expression="R = R₁ + R₂ + ..."><strong>抵抗の直列接続</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">R=R_1+R_2+\cdots</annotation></semantics></math></span></p>
+                    <p data-expression="1/R = 1/R₁ + 1/R₂ + ..."><strong>抵抗の並列接続</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">\frac1R=\frac1{R_1}+\frac1{R_2}+\cdots</annotation></semantics></math></span></p>
+                    <p data-expression="P = VI = I²R = V²/R"><strong>電力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">P=VI=I^2R=\frac{V^2}{R}</annotation></semantics></math></span></p>
+                    <p data-expression="Q = VIt = I²Rt = V²t/R"><strong>ジュール熱</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>V</mi><mi>I</mi><mi>t</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup><mi>t</mi></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">Q=VIt=I^2Rt=\frac{V^2t}{R}</annotation></semantics></math></span></p>
+                    <p data-expression="R = ρl/S"><strong>抵抗率</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>l</mi><mi>S</mi></mfrac></mrow><annotation encoding="application/x-tex">R=\rho\frac lS</annotation></semantics></math></span></p>
+                    <p data-expression="ΣI = 0 (節点での電流)"><strong>キルヒホッフの第1法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>I</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum I=0</annotation></semantics></math><small class="condition">節点での電流</small></span></p>
+                    <p data-expression="ΣV = 0 (閉回路での電圧)"><strong>キルヒホッフの第2法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>V</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum V=0</annotation></semantics></math><small class="condition">閉回路での電圧</small></span></p>
                 </div>
                 <div class="variables">
                     <p>V: 電圧、I: 電流、R: 抵抗、P: 電力、Q: 熱量、ρ: 抵抗率、l: 導体の長さ、S: 導体の断面積</p>
@@ -525,9 +525,9 @@
             <div class="formula-card">
                 <h3>コンデンサーのエネルギー</h3>
                 <div class="formula">
-                    <p data-expression="U = ½QV = ½CV² = Q²/(2C)"><strong>静電エネルギー</strong><span class="equation">U = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>QV = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>CV² = Q²/(2C)</span></p>
-                    <p data-expression="1/C = 1/C₁ + 1/C₂ + ..."><strong>直列接続</strong><span class="equation">1/C = 1/C₁ + 1/C₂ + ...</span></p>
-                    <p data-expression="C = C₁ + C₂ + ..."><strong>並列接続</strong><span class="equation">C = C₁ + C₂ + ...</span></p>
+                    <p data-expression="U = ½QV = ½CV² = Q²/(2C)"><strong>静電エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Q</mi><mi>V</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><mi>V</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mi>Q</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">U=\frac12QV=\frac12CV^2=\frac{Q^2}{2C}</annotation></semantics></math></span></p>
+                    <p data-expression="1/C = 1/C₁ + 1/C₂ + ..."><strong>直列接続</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>C</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><msub><mi>C</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>C</mi><mn>2</mn></msub></mfrac><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">\frac1C=\frac1{C_1}+\frac1{C_2}+\cdots</annotation></semantics></math></span></p>
+                    <p data-expression="C = C₁ + C₂ + ..."><strong>並列接続</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">C=C_1+C_2+\cdots</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>U: 静電エネルギー、Q: 電荷、V: 電圧、C: 電気容量</p>
@@ -552,13 +552,13 @@
             <div class="formula-card">
                 <h3>磁場</h3>
                 <div class="formula">
-                    <p data-expression="H = I/(2πr)"><strong>直線電流の磁場</strong><span class="equation">H = I/(2πr)</span></p>
-                    <p data-expression="H = I/(2r)"><strong>円形電流の中心の磁場</strong><span class="equation">H = I/(2r)</span></p>
-                    <p data-expression="H = nI"><strong>ソレノイドの磁場</strong><span class="equation">H = nI</span></p>
-                    <p data-expression="B = μH = μ₀μᵣH"><strong>磁束密度</strong><span class="equation">B = μH = μ₀μᵣH</span></p>
-                    <p data-expression="F = qvB sin θ"><strong>ローレンツ力</strong><span class="equation">F = qvB sin θ</span></p>
-                    <p data-expression="F = BIl sin θ"><strong>電流が受ける力</strong><span class="equation">F = BIl sin θ</span></p>
-                    <p data-expression="F = (μ₀I₁I₂l)/(2πd)"><strong>平行電流間の力</strong><span class="equation">F = (μ₀I₁I₂l)/(2πd)</span></p>
+                    <p data-expression="H = I/(2πr)"><strong>直線電流の磁場</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><mi>I</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\frac I{2\pi r}</annotation></semantics></math></span></p>
+                    <p data-expression="H = I/(2r)"><strong>円形電流の中心の磁場</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><mi>I</mi><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\frac I{2r}</annotation></semantics></math></span></p>
+                    <p data-expression="H = nI"><strong>ソレノイドの磁場</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>n</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">H=nI</annotation></semantics></math></span></p>
+                    <p data-expression="B = μH = μ₀μᵣH"><strong>磁束密度</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>μ</mi><mi>H</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>μ</mi><mi mathvariant="normal">r</mi></msub><mi>H</mi></mrow><annotation encoding="application/x-tex">B=\mu H=\mu_0\mu_{\mathrm r}H</annotation></semantics></math></span></p>
+                    <p data-expression="F = |q|vB sin θ"><strong>ローレンツ力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>q</mi><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mi>B</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">F=|q|vB\sin\theta</annotation></semantics></math></span></p>
+                    <p data-expression="F = BIl sin θ"><strong>電流が受ける力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>l</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">F=BIl\sin\theta</annotation></semantics></math></span></p>
+                    <p data-expression="F = (μ₀I₁I₂l)/(2πd)"><strong>平行電流間の力</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub><mi>l</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>d</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F=\frac{\mu_0I_1I_2l}{2\pi d}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>H: 磁場、I: 電流、r: 距離、n: 単位長さあたりの巻数、B: 磁束密度、μ: 透磁率、μ₀: 真空の透磁率(4π×10⁻⁷ H/m)、v: 速度、l: 導線の長さ、d: 距離</p>
@@ -582,12 +582,12 @@
             <div class="formula-card">
                 <h3>電磁誘導</h3>
                 <div class="formula">
-                    <p data-expression="V = -dΦ/dt = -N(dΦ/dt)"><strong>ファラデーの法則</strong><span class="equation">V = -dΦ/dt = -N(dΦ/dt)</span></p>
-                    <p data-expression="Φ = BS cos θ"><strong>磁束</strong><span class="equation">Φ = BS cos θ</span></p>
-                    <p data-expression="V = -L(dI/dt)"><strong>自己誘導</strong><span class="equation">V = -L(dI/dt)</span></p>
-                    <p data-expression="L = Φ/I = NΦ/I"><strong>自己インダクタンス</strong><span class="equation">L = Φ/I = NΦ/I</span></p>
-                    <p data-expression="V₂ = -M(dI₁/dt)"><strong>相互誘導</strong><span class="equation">V₂ = -M(dI₁/dt)</span></p>
-                    <p data-expression="U = ½LI²"><strong>コイルのエネルギー</strong><span class="equation">U = <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>LI²</span></p>
+                    <p data-expression="V = −NΔΦ/Δt"><strong>ファラデーの法則</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>−</mi><mi>N</mi><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V=-N\frac{\Delta\Phi}{\Delta t}</annotation></semantics></math><small class="condition">1巻き当たりの磁束の変化から平均の誘導起電力を求める。</small></span></p>
+                    <p data-expression="Φ = BS cos θ"><strong>磁束</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>B</mi><mi>S</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\Phi=BS\cos\theta</annotation></semantics></math></span></p>
+                    <p data-expression="V = −LΔI/Δt"><strong>自己誘導</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>−</mi><mi>L</mi><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>I</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V=-L\frac{\Delta I}{\Delta t}</annotation></semantics></math></span></p>
+                    <p data-expression="L = NΦ/I"><strong>自己インダクタンス</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mi mathvariant="normal">Φ</mi></mrow><mi>I</mi></mfrac></mrow><annotation encoding="application/x-tex">L=\frac{N\Phi}{I}</annotation></semantics></math></span></p>
+                    <p data-expression="V₂ = −MΔI₁/Δt"><strong>相互誘導</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mi>−</mi><mi>M</mi><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_2=-M\frac{\Delta I_1}{\Delta t}</annotation></semantics></math></span></p>
+                    <p data-expression="U = ½LI²"><strong>コイルのエネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=\frac12LI^2</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>V: 誘導起電力、Φ: 磁束、B: 磁束密度、S: 面積、L: 自己インダクタンス、M: 相互インダクタンス、N: コイルの巻数</p>
@@ -611,18 +611,18 @@
             <div class="formula-card">
                 <h3>交流回路</h3>
                 <div class="formula">
-                    <p data-expression="V = V₀ sin ωt"><strong>交流電圧</strong><span class="equation">V = V₀ sin ωt</span></p>
-                    <p data-expression="I = I₀ sin(ωt - φ)"><strong>交流電流</strong><span class="equation">I = I₀ sin(ωt - φ)</span></p>
-                    <p data-expression="V = V₀/√2、I = I₀/√2"><strong>実効値</strong><span class="equation">V = V₀/√2、I = I₀/√2</span></p>
-                    <p data-expression="Xʟ = ωL = 2πfL"><strong>リアクタンス(コイル)</strong><span class="equation">Xʟ = ωL = 2πfL</span></p>
-                    <p data-expression="Xᴄ = 1/(ωC) = 1/(2πfC)"><strong>リアクタンス(コンデンサー)</strong><span class="equation">Xᴄ = 1/(ωC) = 1/(2πfC)</span></p>
-                    <p data-expression="Z = √(R² + (Xʟ - Xᴄ)²)"><strong>インピーダンス</strong><span class="equation">Z = √(R² + (Xʟ - Xᴄ)²)</span></p>
-                    <p data-expression="ωL = 1/(ωC)、f₀ = 1/(2π√(LC))"><strong>共振条件</strong><span class="equation">ωL = 1/(ωC)、f₀ = 1/(2π√(LC))</span></p>
-                    <p data-expression="tan φ = (Xʟ - Xᴄ)/R"><strong>位相差</strong><span class="equation">tan φ = (Xʟ - Xᴄ)/R</span></p>
-                    <p data-expression="P = VI cos φ"><strong>電力(有効電力)</strong><span class="equation">P = VI cos φ</span></p>
+                    <p data-expression="V = V₀ sin ωt"><strong>交流電圧</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>ω</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">V=V_0\sin\omega t</annotation></semantics></math></span></p>
+                    <p data-expression="I = I₀ sin(ωt - φ)"><strong>交流電流</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I=I_0\sin(\omega t-\phi)</annotation></semantics></math></span></p>
+                    <p data-expression="V = V₀/√2、I = I₀/√2"><strong>実効値</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msqrt><mn>2</mn></msqrt></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>I</mi><mo>=</mo><mfrac><msub><mi>I</mi><mn>0</mn></msub><msqrt><mn>2</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V=\frac{V_0}{\sqrt2},\quad I=\frac{I_0}{\sqrt2}</annotation></semantics></math></span></p>
+                    <p data-expression="X_L = ωL = 2πfL"><strong>リアクタンス(コイル)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>=</mo><mi>ω</mi><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">X_L=\omega L=2\pi fL</annotation></semantics></math></span></p>
+                    <p data-expression="X_C = 1/(ωC) = 1/(2πfC)"><strong>リアクタンス(コンデンサー)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">X_C=\frac1{\omega C}=\frac1{2\pi fC}</annotation></semantics></math></span></p>
+                    <p data-expression="Z = √(R² + (X_L - X_C)²)"><strong>インピーダンス</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z=\sqrt{R^2+(X_L-X_C)^2}</annotation></semantics></math></span></p>
+                    <p data-expression="ωL = 1/(ωC)、f₀ = 1/(2π√(LC))"><strong>共振条件</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\omega L=\frac1{\omega C},\quad f_0=\frac1{2\pi\sqrt{LC}}</annotation></semantics></math></span></p>
+                    <p data-expression="tan φ = (X_L - X_C)/R"><strong>位相差</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><mi>ϕ</mi><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">\tan\phi=\frac{X_L-X_C}{R}</annotation></semantics></math></span></p>
+                    <p data-expression="P = VI cos φ"><strong>電力(有効電力)</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">P=VI\cos\phi</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
-                    <p>V₀: 電圧の最大値、I₀: 電流の最大値、ω: 角振動数、f: 周波数、Xʟ: 誘導リアクタンス、Xᴄ: 容量リアクタンス、Z: インピーダンス、φ: 位相差</p>
+                    <p>V₀: 電圧の最大値、I₀: 電流の最大値、ω: 角振動数、f: 周波数、X<sub>L</sub>: 誘導リアクタンス、X<sub>C</sub>: 容量リアクタンス、Z: インピーダンス、φ: 位相差</p>
                 </div>
                 <div class="example">
                     <h4>📝 例題</h4>
@@ -631,8 +631,8 @@
                         <summary>解答を見る</summary>
                         <div class="answer">
                             <p><strong>【解答】</strong></p>
-                            <p>与えられた条件: R = 30 Ω、Xʟ = 40 Ω、Xᴄ = 0</p>
-                            <p>Z = √(R² + (Xʟ - Xᴄ)²)</p>
+                            <p>与えられた条件: R = 30 Ω、X<sub>L</sub> = 40 Ω、X<sub>C</sub> = 0</p>
+                            <p>Z = √(R² + (X<sub>L</sub> - X<sub>C</sub>)²)</p>
                             <p>Z = √(30² + 40²)</p>
                             <p>Z = √(900 + 1600) = √2500</p>
                             <p>Z = <span class="highlight">50 Ω</span></p>
@@ -644,9 +644,9 @@
             <div class="formula-card">
                 <h3>変圧器</h3>
                 <div class="formula">
-                    <p data-expression="V₁/V₂ = N₁/N₂"><strong>電圧比</strong><span class="equation">V₁/V₂ = N₁/N₂</span></p>
-                    <p data-expression="I₁/I₂ = N₂/N₁"><strong>電流比</strong><span class="equation">I₁/I₂ = N₂/N₁</span></p>
-                    <p data-expression="V₁I₁ = V₂I₂ (理想変圧器)"><strong>電力保存</strong><span class="equation">V₁I₁ = V₂I₂ (理想変圧器)</span></p>
+                    <p data-expression="V₁/V₂ = N₁/N₂"><strong>電圧比</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_1}{V_2}=\frac{N_1}{N_2}</annotation></semantics></math></span></p>
+                    <p data-expression="I₁/I₂ = N₂/N₁"><strong>電流比</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{I_1}{I_2}=\frac{N_2}{N_1}</annotation></semantics></math></span></p>
+                    <p data-expression="V₁I₁ = V₂I₂ (理想変圧器)"><strong>電力保存</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">V_1I_1=V_2I_2</annotation></semantics></math><small class="condition">理想変圧器</small></span></p>
                 </div>
                 <div class="variables">
                     <p>V₁, V₂: 一次・二次コイルの電圧、I₁, I₂: 一次・二次コイルの電流、N₁, N₂: 一次・二次コイルの巻数</p>
@@ -676,10 +676,10 @@
             <div class="formula-card">
                 <h3>光電効果</h3>
                 <div class="formula">
-                    <p data-expression="E = hf = hc/λ"><strong>光子のエネルギー</strong><span class="equation">E = hf = hc/λ</span></p>
-                    <p data-expression="hf = W + ½mv²"><strong>光電効果の式</strong><span class="equation">hf = W + <math aria-label="<math aria-label="½"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>"><mfrac><mrow><mi>1</mi></mrow><mi>2</mi></mfrac></math>mv²</span></p>
-                    <p data-expression="W = hf₀"><strong>仕事関数</strong><span class="equation">W = hf₀</span></p>
-                    <p data-expression="K = eV₀ (V₀: 阻止電圧)"><strong>運動エネルギー</strong><span class="equation">K = eV₀ (V₀: 阻止電圧)</span></p>
+                    <p data-expression="E = hf = hc/λ"><strong>光子のエネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">E=hf=\frac{hc}{\lambda}</annotation></semantics></math></span></p>
+                    <p data-expression="hf = W + ½mv_max²"><strong>光電効果の式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>f</mi><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">hf=W+\frac12mv_{\max}^2</annotation></semantics></math></span></p>
+                    <p data-expression="W = hf₀"><strong>仕事関数</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>h</mi><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">W=hf_0</annotation></semantics></math></span></p>
+                    <p data-expression="K_max = eV₀ (V₀: 阻止電圧)"><strong>運動エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mi>e</mi><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">K_{\max}=eV_0</annotation></semantics></math><small class="condition">V₀: 阻止電圧</small></span></p>
                 </div>
                 <div class="variables">
                     <p>h: プランク定数(6.63×10⁻³⁴ J·s)、f: 振動数、c: 光速(3.0×10⁸ m/s)、λ: 波長、W: 仕事関数、f₀: 限界振動数、e: 電気素量(1.60×10⁻¹⁹ C)</p>
@@ -704,9 +704,9 @@
             <div class="formula-card">
                 <h3>コンプトン効果</h3>
                 <div class="formula">
-                    <p data-expression="Δλ = (h/mₑc)(1 - cos θ)"><strong>波長変化</strong><span class="equation">Δλ = (h/mₑc)(1 - cos θ)</span></p>
-                    <p data-expression="p = h/λ = E/c"><strong>光子の運動量</strong><span class="equation">p = h/λ = E/c</span></p>
-                    <p data-expression="λc = h/(mₑc) = 2.43×10⁻¹² m"><strong>コンプトン波長</strong><span class="equation">λc = h/(mₑc) = 2.43×10⁻¹² m</span></p>
+                    <p data-expression="Δλ = (h/mₑc)(1 − cos θ)"><strong>波長変化</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mi>c</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta\lambda=\frac h{m_{\mathrm e}c}(1-\cos\theta)</annotation></semantics></math></span></p>
+                    <p data-expression="p = h/λ = E/c"><strong>光子の運動量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mi>h</mi><mi>λ</mi></mfrac><mo>=</mo><mfrac><mi>E</mi><mi>c</mi></mfrac></mrow><annotation encoding="application/x-tex">p=\frac h\lambda=\frac Ec</annotation></semantics></math></span></p>
+                    <p data-expression="λc = h/(mₑc) = 2.43×10⁻¹² m"><strong>コンプトン波長</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mi>h</mi><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mi>c</mi></mrow></mfrac><mo>=</mo><mn>2.43</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\lambda_{\mathrm c}=\frac h{m_{\mathrm e}c}=2.43\times10^{-12}\,\mathrm m</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>Δλ: 波長変化、mₑ: 電子の質量(9.11×10⁻³¹ kg)、θ: 散乱角、p: 運動量</p>
@@ -731,8 +731,8 @@
             <div class="formula-card">
                 <h3>ド・ブロイ波</h3>
                 <div class="formula">
-                    <p data-expression="λ = h/p = h/(mv)"><strong>ド・ブロイ波長</strong><span class="equation">λ = h/p = h/(mv)</span></p>
-                    <p data-expression="λ = h/√(2mE)"><strong>エネルギーと波長</strong><span class="equation">λ = h/√(2mE)</span></p>
+                    <p data-expression="λ = h/p = h/(mv)"><strong>ド・ブロイ波長</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac><mo>=</mo><mfrac><mi>h</mi><mrow><mi>m</mi><mi>v</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lambda=\frac hp=\frac h{mv}</annotation></semantics></math></span></p>
+                    <p data-expression="λ = h/√(2mE)"><strong>エネルギーと波長</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><msqrt><mrow><mn>2</mn><mi>m</mi><mi>E</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\lambda=\frac h{\sqrt{2mE}}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>λ: ド・ブロイ波長、p: 運動量、m: 質量、v: 速度、E: 運動エネルギー</p>
@@ -757,11 +757,11 @@
             <div class="formula-card">
                 <h3>水素原子</h3>
                 <div class="formula">
-                    <p data-expression="mvr = nh/(2π) (n=1,2,3,...)"><strong>ボーアの量子条件</strong><span class="equation">mvr = nh/(2π) (n=1,2,3,...)</span></p>
-                    <p data-expression="rₙ = n²r₁ (r₁ = 5.3×10⁻¹¹ m: ボーア半径)"><strong>軌道半径</strong><span class="equation">rₙ = n²r₁ (r₁ = 5.3×10⁻¹¹ m: ボーア半径)</span></p>
-                    <p data-expression="Eₙ = -13.6/n² [eV]"><strong>エネルギー準位</strong><span class="equation">Eₙ = -13.6/n² [eV]</span></p>
-                    <p data-expression="1/λ = R(1/n₁² - 1/n₂²)"><strong>リュードベリの式</strong><span class="equation">1/λ = R(1/n₁² - 1/n₂²)</span></p>
-                    <p data-expression="hf = Eₙ₂ - Eₙ₁"><strong>光子のエネルギー</strong><span class="equation">hf = Eₙ₂ - Eₙ₁</span></p>
+                    <p data-expression="mvr = nh/(2π) (n=1,2,3,...)"><strong>ボーアの量子条件</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>v</mi><mi>r</mi><mo>=</mo><mi>n</mi><mfrac><mi>h</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">mvr=n\frac h{2\pi}</annotation></semantics></math><small class="condition">n=1,2,3,...</small></span></p>
+                    <p data-expression="rₙ = n²r₁ (r₁ = 5.3×10⁻¹¹ m: ボーア半径)"><strong>軌道半径</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><msub><mi>r</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">r_n=n^2r_1</annotation></semantics></math><small class="condition">r₁ = 5.3×10⁻¹¹ m: ボーア半径</small></span></p>
+                    <p data-expression="Eₙ = -13.6/n² [eV]"><strong>エネルギー準位</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mi>−</mi><mfrac><mn>13.6</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">E_n=-\frac{13.6}{n^2}\,\mathrm{eV}</annotation></semantics></math></span></p>
+                    <p data-expression="1/λ = R(1/n₁² - 1/n₂²)"><strong>リュードベリの式</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>λ</mi></mfrac><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><msubsup><mi>n</mi><mn>1</mn><mn>2</mn></msubsup></mfrac><mo>−</mo><mfrac><mn>1</mn><msubsup><mi>n</mi><mn>2</mn><mn>2</mn></msubsup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1\lambda=R\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</annotation></semantics></math></span></p>
+                    <p data-expression="hf = Eₙ₂ - Eₙ₁"><strong>光子のエネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>f</mi><mo>=</mo><msub><mi>E</mi><msub><mi>n</mi><mn>2</mn></msub></msub><mo>−</mo><msub><mi>E</mi><msub><mi>n</mi><mn>1</mn></msub></msub></mrow><annotation encoding="application/x-tex">hf=E_{n_2}-E_{n_1}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>n: 主量子数、r₁: ボーア半径、R: リュードベリ定数(1.097×10⁷ m⁻¹)</p>
@@ -787,13 +787,13 @@
             <div class="formula-card">
                 <h3>原子核</h3>
                 <div class="formula">
-                    <p data-expression="E = mc²"><strong>質量とエネルギーの等価性</strong><span class="equation">E = mc²</span></p>
-                    <p data-expression="Δm = Zmp + (A-Z)mn - M"><strong>質量欠損</strong><span class="equation">Δm = Zmp + (A-Z)mn - M</span></p>
-                    <p data-expression="ΔE = Δmc²"><strong>結合エネルギー</strong><span class="equation">ΔE = Δmc²</span></p>
-                    <p data-expression="N = N₀(1/2)^(t/T) = N₀e^(-λt)"><strong>放射性崩壊</strong><span class="equation">N = N₀(1/2)^(t/T) = N₀e^(-λt)</span></p>
-                    <p data-expression="T = (ln 2)/λ ≈ 0.693/λ"><strong>半減期と崩壊定数</strong><span class="equation">T = (ln 2)/λ ≈ 0.693/λ</span></p>
-                    <p data-expression="ᴬ𝖅X → ᴬ⁻⁴𝖅⁻²Y + ⁴₂He"><strong>α崩壊</strong><span class="equation">ᴬ𝖅X → ᴬ⁻⁴𝖅⁻²Y + ⁴₂He</span></p>
-                    <p data-expression="ᴬ𝖅X → ᴬ𝖅⁺¹Y + ⁰₋₁e + ν̄"><strong>β⁻崩壊</strong><span class="equation">ᴬ𝖅X → ᴬ𝖅⁺¹Y + ⁰₋₁e + ν̄</span></p>
+                    <p data-expression="E = mc²"><strong>質量とエネルギーの等価性</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E=mc^2</annotation></semantics></math></span></p>
+                    <p data-expression="Δm = Zmp + (A-Z)mn - M"><strong>質量欠損</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi><mo>=</mo><mi>Z</mi><msub><mi>m</mi><mi mathvariant="normal">p</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>m</mi><mi mathvariant="normal">n</mi></msub><mo>−</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\Delta m=Zm_{\mathrm p}+(A-Z)m_{\mathrm n}-M</annotation></semantics></math></span></p>
+                    <p data-expression="ΔE = Δmc²"><strong>結合エネルギー</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta E=\Delta mc^2</annotation></semantics></math></span></p>
+                    <p data-expression="N = N₀(1/2)^(t/T) = N₀e^(-λt)"><strong>放射性崩壊</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>t</mi><mi>/</mi><mi>T</mi></mrow></msup><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">N=N_0\left(\frac12\right)^{t/T}=N_0e^{-\lambda t}</annotation></semantics></math></span></p>
+                    <p data-expression="T = (ln 2)/λ ≈ 0.693/λ"><strong>半減期と崩壊定数</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><mi>λ</mi></mfrac><mo>≃</mo><mfrac><mn>0.693</mn><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">T=\frac{\ln2}{\lambda}\simeq\frac{0.693}{\lambda}</annotation></semantics></math></span></p>
+                    <p data-expression="ᴬ𝖅X → ᴬ⁻⁴𝖅⁻²Y + ⁴₂He"><strong>α崩壊</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow></mrow><mi>Z</mi><mi>A</mi></msubsup><mi mathvariant="normal">X</mi><mo>→</mo><msubsup><mrow></mrow><mrow><mi>Z</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>A</mi><mo>−</mo><mn>4</mn></mrow></msubsup><mi mathvariant="normal">Y</mi><mo>+</mo><msubsup><mrow></mrow><mn>2</mn><mn>4</mn></msubsup><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">e</mi></mrow></mrow><annotation encoding="application/x-tex">{}^A_Z\mathrm X\to{}^{A-4}_{Z-2}\mathrm Y+{}^4_2\mathrm{He}</annotation></semantics></math></span></p>
+                    <p data-expression="ᴬ𝖅X → ᴬ𝖅⁺¹Y + ⁰₋₁e + ν̄"><strong>β⁻崩壊</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow></mrow><mi>Z</mi><mi>A</mi></msubsup><mi mathvariant="normal">X</mi><mo>→</mo><msubsup><mrow></mrow><mrow><mi>Z</mi><mo>+</mo><mn>1</mn></mrow><mi>A</mi></msubsup><mi mathvariant="normal">Y</mi><mo>+</mo><msubsup><mrow></mrow><mrow><mi>−</mi><mn>1</mn></mrow><mn>0</mn></msubsup><mi mathvariant="normal">e</mi><mo>+</mo><msub><mover><mi>ν</mi><mo accent="true">‾</mo></mover><mi mathvariant="normal">e</mi></msub></mrow><annotation encoding="application/x-tex">{}^A_Z\mathrm X\to{}^A_{Z+1}\mathrm Y+{}^0_{-1}\mathrm e+\bar\nu_{\mathrm e}</annotation></semantics></math></span></p>
                 </div>
                 <div class="variables">
                     <p>m: 質量、c: 光速、Z: 原子番号、A: 質量数、mp: 陽子の質量、mn: 中性子の質量、M: 原子核の質量、N: 原子核の数、T: 半減期、λ: 崩壊定数</p>
@@ -819,9 +819,9 @@
             <div class="formula-card">
                 <h3>不確定性原理</h3>
                 <div class="formula">
-                    <p data-expression="Δx·Δp ≥ h/(4π)"><strong>位置と運動量</strong><span class="equation">Δx·Δp ≥ h/(4π)</span></p>
-                    <p data-expression="ΔE·Δt ≥ h/(4π)"><strong>エネルギーと時間</strong><span class="equation">ΔE·Δt ≥ h/(4π)</span></p>
-                    <p data-expression="Δx·Δp ≥ ℏ/2 (ℏ = h/(2π))"><strong>簡易表記</strong><span class="equation">Δx·Δp ≥ ℏ/2 (ℏ = h/(2π))</span></p>
+                    <p data-expression="Δx·Δp ≥ h/(4π)"><strong>位置と運動量</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>≥</mo><mfrac><mi>h</mi><mrow><mn>4</mn><mi>π</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta x\,\Delta p\geq\frac h{4\pi}</annotation></semantics></math></span></p>
+                    <p data-expression="ΔE·Δt ≥ h/(4π)"><strong>エネルギーと時間</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>≥</mo><mfrac><mi>h</mi><mrow><mn>4</mn><mi>π</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta E\,\Delta t\geq\frac h{4\pi}</annotation></semantics></math></span></p>
+                    <p data-expression="Δx·Δp ≥ ℏ/2 (ℏ = h/(2π))"><strong>簡易表記</strong><span class="equation"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>≥</mo><mfrac><mi>ℏ</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\Delta x\,\Delta p\geq\frac{\hbar}{2}</annotation></semantics></math><small class="condition">ℏ = h/(2π)</small></span></p>
                 </div>
                 <div class="variables">
                     <p>Δx: 位置の不確定性、Δp: 運動量の不確定性、ΔE: エネルギーの不確定性、Δt: 時間の不確定性、ℏ: ディラック定数</p>

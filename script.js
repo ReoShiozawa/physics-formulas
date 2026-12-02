@@ -64,7 +64,13 @@ const records = cards.map((card, index) => {
   tag.textContent = category === 'constants' ? 'REFERENCE' : `${subjects[category][0]} / ${String(ordinal).padStart(2, '0')}`;
   titleWrap.append(tag, heading);
   const previewEl = document.createElement('span');
-  previewEl.className = 'formula-preview'; previewEl.textContent = preview;
+  previewEl.className = 'formula-preview'; if (first) {
+    const math = first.querySelector('math').cloneNode(true);
+    math.setAttribute('aria-label', first.dataset.expression);
+    previewEl.append(math);
+  } else {
+    previewEl.textContent = preview;
+  }
   const status = document.createElement('span'); status.className = 'unit-status';
   summary.append(titleWrap, previewEl, status);
   const body = document.createElement('div'); body.className = 'unit-body';
@@ -143,7 +149,7 @@ function render() {
   $('progress').value = total;
 }
 function reset() { subject = 'all'; $('search').value = ''; $('saved-only').checked = false; $('unfinished-only').checked = false; render(); }
-document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); if (mode === 'review') $('search').focus(); }));
 $('search').addEventListener('input', () => { if ($('search').value.trim()) subject = 'all'; render(); });
 $('clear-search').addEventListener('click', () => { $('search').value = ''; render(); $('search').focus(); });
 ['saved-only','unfinished-only'].forEach(id => $(id).addEventListener('change', render));
