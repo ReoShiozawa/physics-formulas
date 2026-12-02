@@ -121,11 +121,11 @@ for (const [id, name] of [['all', 'すべての分野'], ...Object.entries(subje
   const label = document.createElement('span'); label.textContent = name;
   const count = document.createElement('span'); count.textContent = records.filter(r => id === 'all' || r.category === id).length;
   button.append(label, count);
-  button.addEventListener('click', () => { subject = id; render(); $('library').scrollIntoView({block:'start'}); });
+  button.addEventListener('click', () => { subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'review' ? $('practice') : $('library')).scrollIntoView({block:'start'}); });
   nav.append(button);
 }
 function persist() {
-  try { localStorage.setItem('physics-learning-v1', JSON.stringify({saved:[...saved], completed:[...completed]})); }
+  try { localStorage.setItem('physics-learning-v1', JSON.stringify({saved:[...saved], completed:[...completed], weak:[...weak]})); }
   catch { $('library-hint').textContent = 'ブラウザに保存できないため、今回の閲覧中のみ記録します。'; }
 }
 function render() {
@@ -140,27 +140,32 @@ function render() {
   document.querySelectorAll('[data-mode]').forEach(b => { const active = b.dataset.mode === mode; b.setAttribute('aria-pressed', String(active)); b.querySelector('.mode-indicator').textContent = active ? '選択中' : ''; });
   document.body.dataset.mode = mode;
   $('how-to').hidden = mode !== 'learn';
+  const reviewing = mode === 'review';
+  $('practice').hidden = !reviewing;
+  $('library').hidden = reviewing;
+  $('catalog').hidden = reviewing;
+  if (reviewing) preparePractice();
   $('library-title').textContent = subject === 'all' ? 'すべての公式・単元' : `${subjects[subject][0]}${mode === 'learn' && subject !== 'constants' ? 'を学ぶ' : 'の公式・資料'}`;
   $('result-count').textContent = `${visible} / ${records.length} 件`;
-  $('empty-state').hidden = visible !== 0;
+  $('empty-state').hidden = visible !== 0 || reviewing;
   $('saved-count').textContent = records.filter(r => saved.has(r.id)).length;
   const total = records.filter(r => r.category !== 'constants' && completed.has(r.id)).length;
   $('progress-label').textContent = `${total} / 27 単元を確認済み`;
   $('progress').value = total;
 }
 function reset() { subject = 'all'; $('search').value = ''; $('saved-only').checked = false; $('unfinished-only').checked = false; render(); }
-document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); if (mode === 'review') $('search').focus(); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); if (mode === 'review') $('practice').scrollIntoView({block:'start'}); }));
 $('search').addEventListener('input', () => { if ($('search').value.trim()) subject = 'all'; render(); });
 $('clear-search').addEventListener('click', () => { $('search').value = ''; render(); $('search').focus(); });
 ['saved-only','unfinished-only'].forEach(id => $(id).addEventListener('change', render));
 $('reset-filters').addEventListener('click', reset);
 $('empty-reset').addEventListener('click', reset);
-$('saved-top').addEventListener('click', () => { reset(); mode = 'review'; $('saved-only').checked = true; render(); $('library').scrollIntoView(); $('library').focus({preventScroll:true}); });
+$('saved-top').addEventListener('click', () => { mode = 'learn'; reset(); $('saved-only').checked = true; render(); $('library').scrollIntoView(); $('library').focus({preventScroll:true}); });
 function openHash() {
   const id = location.hash.slice(1);
   const r = records.find(r => r.id === id);
-  if (r) { reset(); subject = r.category; r.details.open = true; render(); r.card.scrollIntoView({block:'start'}); r.details.querySelector('summary').focus({preventScroll:true}); }
-  else if (subjects[id]) { reset(); subject = id; render(); $('library').scrollIntoView(); }
+  if (r) { mode = 'learn'; reset(); subject = r.category; r.details.open = true; render(); r.card.scrollIntoView({block:'start'}); r.details.querySelector('summary').focus({preventScroll:true}); }
+  else if (subjects[id]) { mode = 'learn'; reset(); subject = id; if (id === 'constants') mode = 'learn'; render(); (mode === 'review' ? $('practice') : $('library')).scrollIntoView(); }
   else if (id === 'home') { reset(); subject = mode === 'learn' ? 'mechanics' : 'all'; render(); }
   else if (id === 'how-to') { mode = 'learn'; render(); }
 }
@@ -169,4 +174,76 @@ let printState;
 window.addEventListener('beforeprint', () => { printState = [...document.querySelectorAll('details')].map(d => [d, d.open]); printState.forEach(([d]) => { d.open = true; }); });
 window.addEventListener('afterprint', () => { printState?.forEach(([d, open]) => { d.open = open; }); });
 $('print-button').addEventListener('click', () => window.print());
+const weak = new Set(Array.isArray(stored.weak) ? stored.weak : []);
+const practiceItems = records.flatMap(record =>
+  [...record.card.querySelectorAll('.formula p')].map(row => ({
+    record, row, label: row.querySelector('strong').textContent,
+    key: record.id + '/' + row.querySelector('strong').textContent
+  }))
+);
+let round = [];
+let position = 0;
+let recalled = 0;
+function practicePool() {
+  const pool = $('practice-source').value;
+  return practiceItems.filter(item =>
+    (subject === 'all' || item.record.category === subject) &&
+    (pool !== 'weak' || weak.has(item.key)) &&
+    (pool !== 'saved' || saved.has(item.record.id))
+  );
+}
+function preparePractice() {
+  round = [];
+  const size = practicePool().length;
+  $('practice-progress').textContent = (subjects[subject]?.[0] || '全分野') + ' · 対象 ' + size + ' 式';
+  $('practice-question').textContent = size ? '式を思い出してから、答え合わせをしよう。' :
+    $('practice-source').value === 'saved' ? 'この範囲には保存した単元がありません。' : 'この範囲に解き直す公式はありません。';
+  $('practice-start').hidden = !size;
+  $('practice-start').textContent = Math.min(5, size) + '問に挑戦';
+  for (const id of ['practice-answer','practice-reveal','practice-grade']) $(id).hidden = true;
+}
+function showPracticeItem() {
+  const item = round[position];
+  $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + subjects[item.record.category][0] + ' › ' + item.record.title;
+  $('practice-question').textContent = item.label + 'の式は？';
+  $('practice-answer').replaceChildren(...[...item.row.querySelector('.equation').childNodes].map(node => node.cloneNode(true)));
+  $('practice-start').hidden = true;
+  $('practice-answer').hidden = $('practice-grade').hidden = true;
+  $('practice-reveal').hidden = false;
+  $('practice-reveal').focus({preventScroll:true});
+}
+$('practice-source').addEventListener('change', preparePractice);
+$('practice-start').addEventListener('click', () => {
+  const pool = practicePool();
+  round = [];
+  while (round.length < 5 && pool.length) round.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+  position = recalled = 0;
+  if (round.length) showPracticeItem();
+});
+$('practice-reveal').addEventListener('click', () => {
+  $('practice-reveal').hidden = true;
+  $('practice-answer').hidden = $('practice-grade').hidden = false;
+  $('practice-again').focus({preventScroll:true});
+});
+function gradePractice(good) {
+  const item = round[position++];
+  if (good) { weak.delete(item.key); recalled++; } else weak.add(item.key);
+  persist();
+  if (position < round.length) return showPracticeItem();
+  const total = round.length;
+  preparePractice();
+  $('practice-question').textContent = total + '問中 ' + recalled + '問を思い出せました。';
+  if (total > recalled) {
+    $('practice-source').value = 'weak';
+    $('practice-start').hidden = false;
+    $('practice-start').textContent = '苦手な公式を解き直す';
+  }
+  $('practice-progress').textContent = '今回の結果';
+}
+$('practice-good').addEventListener('click', () => gradePractice(true));
+$('practice-again').addEventListener('click', () => gradePractice(false));
+$('search-panel').addEventListener('toggle', () => {
+  if ($('search-panel').open) $('search').focus();
+  else if ($('search').value) { $('search').value = ''; render(); }
+});
 render(); openHash();

@@ -24,12 +24,25 @@
         <h1 id="hero-title" class="page-title">物理公式集</h1>
         <div class="mode-grid" role="group" aria-label="学び方を選ぶ">
             <button class="mode-card" data-mode="learn" aria-pressed="true"><span class="mode-icon">入門</span><span><strong>基礎から順番に学ぶ</strong><small>考え方をつかんで、例題で確かめる</small></span><span class="mode-indicator">選択中</span></button>
-            <button class="mode-card" data-mode="review" aria-pressed="false"><span class="mode-icon">復習</span><span><strong>公式をすばやく確認する</strong><small>検索・分野別一覧から、必要な公式へ</small></span><span class="mode-indicator"></span></button>
+            <button class="mode-card" data-mode="review" aria-pressed="false"><span class="mode-icon">復習</span><span><strong>公式を思い出す練習</strong><small>5問ずつ挑戦して、苦手な式を解き直す</small></span><span class="mode-indicator"></span></button>
         </div>
         <section id="how-to" class="learning-guide"><strong>初めて学ぶ人へ</strong><p>「何を求めるか」を確認し、記号の意味、公式、例題の順に読みましょう。解けた単元は「確認済み」にすると、続きがわかります。</p><a class="start-example" href="#mechanics-1">等加速度運動の公式・例題を開く</a><div class="steps"><span>考え方をつかむ</span><span>公式と記号を読む</span><span>例題で確かめる</span></div></section>
+        <section id="practice" hidden aria-labelledby="practice-title">
+            <h2 id="practice-title">公式の復習</h2>
+            <label for="practice-source">出題範囲</label>
+            <select id="practice-source"><option value="all">選択した分野のすべて</option><option value="saved">保存した単元</option><option value="weak">もう一度解く公式</option></select>
+            <div class="practice-card" aria-live="polite">
+                <p id="practice-progress"></p>
+                <h3 id="practice-question"></h3>
+                <div id="practice-answer" class="equation" hidden></div>
+                <button id="practice-start">復習を始める</button>
+                <button id="practice-reveal" hidden>答えを見る</button>
+                <div id="practice-grade" hidden><button id="practice-again">もう一度解く</button> <button id="practice-good">思い出せた</button></div>
+            </div>
+        </section>
         <section class="library-tools" id="library" tabindex="-1">
             <div class="section-heading"><div><h2 id="library-title">力学を学ぶ</h2></div><span id="result-count" role="status" aria-live="polite"></span></div>
-            <label class="search-label" for="search">公式・単元を検索</label><div class="search-row"><input id="search" type="search" placeholder="例：運動方程式、波長、コンデンサー" autocomplete="off"><button id="clear-search">クリア</button></div>
+            <details id="search-panel"><summary>公式・単元を検索</summary><label class="search-label" for="search">公式・単元を検索</label><div class="search-row"><input id="search" type="search" placeholder="例：運動方程式、波長、コンデンサー" autocomplete="off"><button id="clear-search">クリア</button></div></details>
             <div class="filter-row"><label><input id="saved-only" type="checkbox"> 保存した単元だけ</label><label><input id="unfinished-only" type="checkbox"> 未確認だけ</label><button id="reset-filters">条件をリセット</button></div>
             <p id="library-hint">単元を開くと、考え方・公式・例題を確認できます。</p>
         </section>

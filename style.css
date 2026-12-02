@@ -82,3 +82,13 @@
     .formula p { padding-block: .6rem; }
     .unit-body { padding: 1rem; }
 }
+
+#search-panel > summary { cursor: pointer; color: var(--green); padding: .5rem 0; }
+#practice { scroll-margin-top: 1rem; }
+#practice label { display: block; margin-top: 1rem; }
+#practice-source { font: inherit; max-width: 100%; padding: .55rem; }
+.practice-card { margin: 1rem 0; border: 1px solid var(--line); background: white; padding: clamp(1rem,4vw,2rem); border-radius: 12px; }
+#practice-progress { color: var(--muted); font-size: .9rem; }
+#practice-question { font-size: 1.25rem; margin: .8rem 0 1.25rem; }
+#practice-answer { padding: 1rem; background: var(--light); margin-bottom: 1rem; }
+#practice-start, #practice-good, #practice-reveal { background: var(--green); color: white; }
