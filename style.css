@@ -7,7 +7,7 @@
 
 /* 操作説明は小さくしすぎず、拡大表示にも追従する。 */
 .mode-card small,.mode-icon,.filter-row,.filter-row button,.unit-actions button,.unit-actions a,.unit-actions [role=status],.steps span,#library-hint,.search-label,.sidebar-help,.unit-status{font-size:.875rem}
-.brand-mark{line-height:1;flex-shrink:0;padding-bottom:4px}
+.brand-mark{line-height:1;flex-shrink:0;padding:5px}
 @media(max-width:760px){.header-actions button{font-size:.875rem}.brand small{font-size:.75rem}.brand{gap:8px}.site-header{gap:10px}.hero-meta{font-size:.8rem}.hero-meta span{padding:0 4px}.progress-box{display:block;margin:12px 0 0;padding:12px 0 0}.progress-box p,.progress-box small{display:none}.progress-box progress{margin:8px 0;height:5px}.progress-box strong{font-size:.875rem}.mode-card{min-width:0}.mode-icon{padding:7px}.unit-actions [role=status]{flex-basis:100%}.unit-actions [role=status]:empty{display:none}}
 
 .page-title {
@@ -44,7 +44,9 @@
 .reference-main .formula { border: 1px solid var(--line); }
 @media (max-width: 600px) {
     .formula p { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .brand-mark { display: none; }
+    .brand-mark { width: 28px; height: 28px; padding: 3px; border-radius: 8px; }
+    .brand { gap: 6px; white-space: nowrap; }
+    .site-header { flex-wrap: wrap; }
 }
 @media print {
     .reference-header, .reference-nav { display: none; }
