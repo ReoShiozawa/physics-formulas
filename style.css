@@ -112,3 +112,15 @@
 .depth p, .calculus-key p { margin-top: .7rem; }
 .depth math { max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .calculus-key { margin: 1rem 0; padding: .75rem 1rem; border-radius: 8px; background: var(--light); }
+
+.derivation > summary { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .45rem 1rem; align-items: center; }
+.derivation > summary::after { content: "+"; grid-column: 2; grid-row: 1 / 3; font-size: 1.3rem; }
+.derivation[open] > summary::after { content: "−"; }
+.derivation > summary::-webkit-details-marker { display: none; }
+.derive-result { grid-column: 1; color: var(--green); }
+.derive-line,.derive-result { display: block; overflow-x: auto; padding: .45rem .1rem; }
+.derive-line { margin-block: .4rem; padding: .65rem 1rem; background: #f2f6f3; border-radius: 5px; }
+.derive-line math,.derive-result math { font-size: 1.22rem; math-style: normal; max-width: none; }
+.physics-plot { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
+.physics-plot svg { display: block; width: min(100%,360px); margin: auto; font-size: 14px; fill: var(--ink); }
+.physics-plot figcaption { font-size: .9rem; margin-top: .5rem; }
