@@ -194,6 +194,16 @@ const scenarioItems = scenarios.map(([id,label,prompt,...pairs]) => {
   for (let i = 0; i < pairs.length; i += 2) answers.push({text:pairs[i], reason:pairs[i+1]});
   return {...formula, key:'case/' + id, prompt, answers};
 });
+function reviewQuestion(base, key, prompt, pairs) {
+  const answers = [];
+  for (let i = 0; i < pairs.length; i += 2) answers.push({text:pairs[i], reason:pairs[i+1]});
+  return {...base, key, prompt, answers};
+}
+const strategyItems = strategyQuestions.map(([id, prompt, ...pairs]) =>
+  reviewQuestion(scenarioItems.find(item => item.record.id === id), 'strategy/' + id, prompt, pairs));
+const graphItems = graphQuestions.map(([label, prompt, ...pairs]) => ({
+  ...reviewQuestion(scenarioItems.find(item => item.record.id === 'mechanics-1'), 'graph/' + label, prompt, pairs), label, graph:true
+}));
 const unitChecks = records.filter(r => r.category !== 'constants').map(record => {
   const label = document.createElement('label');
   const input = document.createElement('input');
@@ -214,7 +224,7 @@ let recalled = 0;
 function practicePool() {
   const pool = $('practice-source').value;
   const units = new Set(unitChecks.filter(input => input.checked).map(input => input.value));
-  const bank = $('format').value === 'scenario' ? scenarioItems : practiceItems;
+  const bank = {scenario:scenarioItems, formula:practiceItems, strategy:strategyItems, graph:graphItems}[$('format').value];
   return bank.filter(item => units.has(item.record.id) && ($('course').value === 'all' || item.row.dataset.level === $('course').value) &&
     (subject === 'all' || item.record.category === subject) &&
     (pool !== 'weak' || weak.has(item.key)) &&
@@ -229,9 +239,9 @@ function preparePractice() {
   const history = Object.values(reviewLog);
   const attempts = history.reduce((sum, r) => sum + r.attempts, 0);
   const correct = history.reduce((sum, r) => sum + r.correct, 0);
-  $('practice-stats').textContent = '累計 ' + correct + ' / ' + attempts + ' 問正解　苦手 ' + weak.size + ' 式';
-  $('practice-progress').textContent = (subjects[subject]?.[0] || '全分野') + ' · 対象 ' + size + ' 式';
-  $('practice-question').textContent = size ? ($('format').value === 'scenario' ? '問題文を読み、条件に合う答えを選ぼう。' : '公式名に合う式を選ぼう。') : 'この条件で出題できる公式はありません。';
+  $('practice-stats').textContent = '累計 ' + correct + ' / ' + attempts + ' 問正解　苦手 ' + weak.size + ' 問';
+  $('practice-progress').textContent = (subjects[subject]?.[0] || '全分野') + ' · 対象 ' + size + ' 問';
+  $('practice-question').textContent = size ? ({scenario:'問題文を読み、条件に合う答えを選ぼう。', formula:'公式名に合う式を選ぼう。', strategy:'条件に合う公式と理由を選ぼう。', graph:'速度と時間のグラフから読み取ろう。'}[$('format').value]) : 'この条件で出題できる公式はありません。';
   $('practice-start').hidden = !size;
   $('practice-start').textContent = limit + '問に挑戦';
   $('practice-options').replaceChildren();
@@ -254,8 +264,9 @@ function begin(items) {
 function showPracticeItem() {
   answered = false;
   const item = round[position];
-  $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + subjects[item.record.category][0] + ' › ' + item.record.title;
+  $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + (item.key.startsWith('strategy/') ? '' : subjects[item.record.category][0] + ' › ' + item.record.title);
   $('practice-question').textContent = item.prompt || item.label + 'を表す式はどれ？';
+  if (item.graph) $('practice-question').append(velocityGraph());
   const options = $('practice-options');
   options.replaceChildren();
   const alternatives = shuffle(practiceItems).filter(other =>
@@ -310,7 +321,7 @@ function grade(item, choice, selectedButton) {
   }
   const feedback = $('practice-answer');
   feedback.replaceChildren(document.createTextNode(item.answers ? (good ? '正解。' : '不正解。' + choice.reason + '　') + item.answers[0].text + '。' + item.answers[0].reason : good ? '正解。' : '選んだ式は「' + choice.record.title + '・' + choice.label + '」。正解は次の式です。'));
-  feedback.append(item.row.querySelector('.equation').cloneNode(true));
+  if (!item.graph && !item.key.startsWith('strategy/')) feedback.append(item.row.querySelector('.equation').cloneNode(true));
   for (const [caption, source] of [
     ['この単元の例題', item.record.card.querySelector('.example')],
     ['この単元の導出', document.querySelectorAll('.derivation')[records.indexOf(item.record)]]
@@ -346,4 +357,9 @@ $('search-panel').addEventListener('toggle', () => {
   if ($('search-panel').open) $('search').focus();
   else if ($('search').value) { $('search').value = ''; render(); }
 });
+const recedingSound = reviewQuestion(scenarioItems.find(item => item.record.id === 'waves-2'), 'related/waves-2',
+  '今度は音源が静止した観測者から遠ざかる。音速 340 m/s、音源の速さ 34 m/s、音源の振動数 500 Hz のとき、聞こえる振動数は？',
+  ['約 455 Hz','山の間隔が広がるので 500 × 340 ÷ (340 + 34) ≈ 455 Hz。',
+   '約 556 Hz','分母で 34 を引くのは近づく場合。','500 Hz','音源が動くと、山が届く時間間隔が変わる。','450 Hz','動くのは音源なので、音源の速さは分母に入る。']);
+scenarioItems.forEach(item => addExamplePractice(item.record.id === 'waves-2' ? recedingSound : item));
 render(); openHash();

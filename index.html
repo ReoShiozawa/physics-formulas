@@ -58,7 +58,7 @@
         <details class="compare"><summary>似た公式の使い分け</summary><dl><dt>衝突してくっつく</dt><dd>外力の力積が無視できれば全運動量は保存。運動エネルギーの一部は変形や熱に移る。</dd><dt>点電荷からの距離が2倍</dt><dd>電場は力の向きをもつ量で、強さは4分の1。電位は単位電荷当たりの位置エネルギーで、無限遠基準なら半分。</dd><dt>気体を加熱する</dt><dd>定積なら体積仕事はゼロで Q = ΔU。定圧なら膨張に仕事を使い、Q = ΔU + PΔV。</dd></dl></details>
         <section id="practice" hidden aria-labelledby="practice-title">
             <h2 id="practice-title">公式の復習</h2>
-            <label>学習範囲 <select id="course"><option value="all">すべて</option><option value="basic">物理基礎</option><option value="physics">物理</option><option value="advanced">発展</option></select></label><label>出題形式 <select id="format"><option value="scenario">問題文から判断</option><option value="formula">公式名から選ぶ</option></select></label><details><summary>テスト範囲の単元を選ぶ</summary><button id="units-all">全選択</button> <button id="units-none">全解除</button><div id="units"></div></details><label for="practice-source">出題範囲</label>
+            <label>学習範囲 <select id="course"><option value="all">すべて</option><option value="basic">物理基礎</option><option value="physics">物理</option><option value="advanced">発展</option></select></label><label>出題形式 <select id="format"><option value="scenario">問題文から判断</option><option value="strategy">公式の使い分け</option><option value="graph">グラフを読む</option><option value="formula">公式名から選ぶ</option></select></label><details><summary>テスト範囲の単元を選ぶ</summary><button id="units-all">全選択</button> <button id="units-none">全解除</button><div id="units"></div></details><label for="practice-source">出題範囲</label>
             <select id="practice-source"><option value="all">選択した分野のすべて</option><option value="saved">保存した単元</option><option value="weak">苦手な公式</option><option value="due">復習日を迎えた公式</option><option value="new">未挑戦の公式</option></select>
             <label for="practice-size">問題数</label><select id="practice-size"><option>5</option><option>10</option><option>20</option></select><p id="practice-stats"></p><div class="practice-card" aria-live="polite">
                 <p id="practice-progress"></p>
@@ -790,6 +790,7 @@
 
     <dialog id="study-dialog"><form method="dialog"><button>同じ問題に戻る</button></form><div id="study-content"></div></dialog>
     <script src="scenarios.js"></script>
+    <script src="exercises.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
