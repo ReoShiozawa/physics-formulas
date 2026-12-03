@@ -156,3 +156,10 @@
 @media print {
     .formula, .derive-line, .condition { background: white; color: black; }
 }
+
+.answer .solution-step { margin-top: 1rem; padding: .65rem .8rem; background: white; border-inline-start: 3px solid var(--line); }
+.solution-step h5 { margin: 0; color: var(--muted); font-size: .875rem; }
+.answer .solution-line { overflow-x: auto; padding: .45rem 0; margin: 0; }
+.solution-line math { math-style: normal; font-size: 1.24rem; }
+.answer .solution-step:last-child { border-color: var(--accent); background: var(--light); }
+.solution-step:last-child h5 { color: var(--accent); }
