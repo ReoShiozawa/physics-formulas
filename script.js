@@ -125,7 +125,7 @@ for (const [id, name] of [['all', 'すべての分野'], ...Object.entries(subje
   nav.append(button);
 }
 function persist() {
-  try { localStorage.setItem('physics-learning-v1', JSON.stringify({saved:[...saved], completed:[...completed], weak:[...weak]})); }
+  try { localStorage.setItem('physics-learning-v1', JSON.stringify({saved:[...saved], completed:[...completed], weak:[...weak], reviewLog})); }
   catch { $('library-hint').textContent = 'ブラウザに保存できないため、今回の閲覧中のみ記録します。'; }
 }
 function render() {
@@ -188,6 +188,9 @@ const practiceItems = records.flatMap(record =>
     key: record.id + '/' + row.querySelector('strong').textContent
   }))
 );
+const reviewLog = stored.reviewLog || {};
+let missed = [];
+let answered = false;
 let round = [];
 let position = 0;
 let recalled = 0;
@@ -196,59 +199,108 @@ function practicePool() {
   return practiceItems.filter(item =>
     (subject === 'all' || item.record.category === subject) &&
     (pool !== 'weak' || weak.has(item.key)) &&
+    (pool !== 'due' || reviewLog[item.key]?.due <= Date.now()) &&
+    (pool !== 'new' || !reviewLog[item.key]) &&
     (pool !== 'saved' || saved.has(item.record.id))
   );
 }
 function preparePractice() {
-  round = [];
   const size = practicePool().length;
+  const limit = Math.min(Number($('practice-size').value), size);
+  const history = Object.values(reviewLog);
+  const attempts = history.reduce((sum, r) => sum + r.attempts, 0);
+  const correct = history.reduce((sum, r) => sum + r.correct, 0);
+  $('practice-stats').textContent = '累計 ' + correct + ' / ' + attempts + ' 問正解　苦手 ' + weak.size + ' 式';
   $('practice-progress').textContent = (subjects[subject]?.[0] || '全分野') + ' · 対象 ' + size + ' 式';
-  $('practice-question').textContent = size ? '式を思い出してから、答え合わせをしよう。' :
-    $('practice-source').value === 'saved' ? 'この範囲には保存した単元がありません。' : 'この範囲に解き直す公式はありません。';
+  $('practice-question').textContent = size ? '公式名に合う式を選ぼう。' : 'この条件で出題できる公式はありません。';
   $('practice-start').hidden = !size;
-  $('practice-start').textContent = Math.min(5, size) + '問に挑戦';
-  for (const id of ['practice-answer','practice-reveal','practice-grade']) $(id).hidden = true;
+  $('practice-start').textContent = limit + '問に挑戦';
+  $('practice-options').replaceChildren();
+  for (const id of ['practice-answer','practice-next','practice-retry']) $(id).hidden = true;
 }
-function showPracticeItem() {
-  const item = round[position];
-  $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + subjects[item.record.category][0] + ' › ' + item.record.title;
-  $('practice-question').textContent = item.label + 'の式は？';
-  $('practice-answer').replaceChildren(...[...item.row.querySelector('.equation').childNodes].map(node => node.cloneNode(true)));
-  $('practice-start').hidden = true;
-  $('practice-answer').hidden = $('practice-grade').hidden = true;
-  $('practice-reveal').hidden = false;
-  $('practice-reveal').focus({preventScroll:true});
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
-$('practice-source').addEventListener('change', preparePractice);
-$('practice-start').addEventListener('click', () => {
-  const pool = practicePool();
-  round = [];
-  while (round.length < 5 && pool.length) round.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+function begin(items) {
+  round = shuffle(items).slice(0, Number($('practice-size').value));
+  missed = [];
   position = recalled = 0;
   if (round.length) showPracticeItem();
-});
-$('practice-reveal').addEventListener('click', () => {
-  $('practice-reveal').hidden = true;
-  $('practice-answer').hidden = $('practice-grade').hidden = false;
-  $('practice-again').focus({preventScroll:true});
-});
-function gradePractice(good) {
-  const item = round[position++];
-  if (good) { weak.delete(item.key); recalled++; } else weak.add(item.key);
-  persist();
-  if (position < round.length) return showPracticeItem();
-  const total = round.length;
-  preparePractice();
-  $('practice-question').textContent = total + '問中 ' + recalled + '問を思い出せました。';
-  if (total > recalled) {
-    $('practice-source').value = 'weak';
-    $('practice-start').hidden = false;
-    $('practice-start').textContent = '苦手な公式を解き直す';
-  }
-  $('practice-progress').textContent = '今回の結果';
 }
-$('practice-good').addEventListener('click', () => gradePractice(true));
-$('practice-again').addEventListener('click', () => gradePractice(false));
+function showPracticeItem() {
+  answered = false;
+  const item = round[position];
+  $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + subjects[item.record.category][0] + ' › ' + item.record.title;
+  $('practice-question').textContent = item.label + 'を表す式はどれ？';
+  const options = $('practice-options');
+  options.replaceChildren();
+  const alternatives = shuffle(practiceItems).filter(other =>
+    other.record.id !== item.record.id && other.label !== item.label &&
+    other.row.dataset.expression !== item.row.dataset.expression
+  );
+  alternatives.sort((a,b) => Number(b.record.category === item.record.category) - Number(a.record.category === item.record.category));
+  const choices = [item];
+  for (const other of alternatives) {
+    if (choices.every(choice => choice.row.dataset.expression !== other.row.dataset.expression)) choices.push(other);
+    if (choices.length === 4) break;
+  }
+  for (const choice of shuffle(choices)) {
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', choice.row.dataset.expression);
+    button.append(choice.row.querySelector('math').cloneNode(true));
+    button.addEventListener('click', () => grade(item, choice));
+    button.dataset.correct = String(choice === item);
+    options.append(button);
+  }
+  for (const id of ['practice-start','practice-answer','practice-next','practice-retry']) $(id).hidden = true;
+  options.firstElementChild.focus({preventScroll:true});
+}
+function grade(item, choice) {
+  if (answered) return;
+  answered = true;
+  const good = item === choice;
+  const entry = reviewLog[item.key] || {attempts:0, correct:0, streak:0};
+  entry.attempts++;
+  if (good) {
+    recalled++; entry.correct++; entry.streak++; weak.delete(item.key);
+  } else {
+    missed.push(item); entry.streak = 0; weak.add(item.key);
+  }
+  const days = [1,1,3,7,14][Math.min(entry.streak,4)];
+  const due = new Date();
+  due.setHours(0,0,0,0); due.setDate(due.getDate()+days);
+  entry.due = due.getTime(); reviewLog[item.key] = entry; persist();
+  for (const button of $('practice-options').children) {
+    button.disabled = true;
+    if (button.dataset.correct === 'true') button.classList.add('right-choice');
+  }
+  const feedback = $('practice-answer');
+  feedback.replaceChildren(document.createTextNode(good ? '正解。' : '選んだ式は「' + choice.record.title + '・' + choice.label + '」。正解は次の式です。'));
+  feedback.append(item.row.querySelector('.equation').cloneNode(true));
+  feedback.hidden = false;
+  $('practice-next').textContent = position + 1 < round.length ? '次の問題' : '結果を見る';
+  $('practice-next').hidden = false;
+  $('practice-next').focus({preventScroll:true});
+}
+$('practice-start').addEventListener('click', () => begin(practicePool()));
+$('practice-retry').addEventListener('click', () => begin(missed));
+for (const id of ['practice-size','practice-source']) $(id).addEventListener('change', preparePractice);
+$('practice-next').addEventListener('click', () => {
+  if (++position < round.length) return showPracticeItem();
+  preparePractice();
+  $('practice-progress').textContent = '今回の結果';
+  $('practice-question').textContent = round.length + '問中 ' + recalled + '問正解';
+  $('practice-retry').hidden = missed.length === 0;
+  if (missed.length) {
+    $('practice-answer').textContent = '解き直す公式：' + missed.map(item => item.label).join('、');
+    $('practice-answer').hidden = false;
+  }
+});
 $('search-panel').addEventListener('toggle', () => {
   if ($('search-panel').open) $('search').focus();
   else if ($('search').value) { $('search').value = ''; render(); }

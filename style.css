@@ -124,3 +124,9 @@
 .physics-plot { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
 .physics-plot svg { display: block; width: min(100%,360px); margin: auto; font-size: 14px; fill: var(--ink); }
 .physics-plot figcaption { font-size: .9rem; margin-top: .5rem; }
+
+#practice-options { display: grid; gap: .55rem; margin-block: .75rem; }
+#practice-options button { text-align: left; min-height: 3rem; overflow-x: auto; }
+#practice-options math { math-style: normal; font-size: 1.14rem; }
+#practice-options .right-choice { background: var(--light); border: 2px solid var(--green); color: var(--ink); }
+#practice-stats { margin-block: .75rem; color: var(--muted); }
