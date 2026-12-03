@@ -273,14 +273,14 @@ function showPracticeItem() {
     if (item.answers) button.textContent = choice.text;
     else button.setAttribute('aria-label', choice.row.dataset.expression);
     if (!item.answers) button.append(choice.row.querySelector('math').cloneNode(true));
-    button.addEventListener('click', () => grade(item, choice));
+    button.addEventListener('click', () => grade(item, choice, button));
     button.dataset.correct = String(choice === (item.answers?.[0] || item));
     options.append(button);
   }
   for (const id of ['practice-start','practice-answer','practice-next','practice-retry']) $(id).hidden = true;
   options.firstElementChild.focus({preventScroll:true});
 }
-function grade(item, choice) {
+function grade(item, choice, selectedButton) {
   if (answered) return;
   answered = true;
   const good = (item.answers?.[0] || item) === choice;
@@ -297,7 +297,16 @@ function grade(item, choice) {
   entry.due = due.getTime(); reviewLog[item.key] = entry; persist();
   for (const button of $('practice-options').children) {
     button.disabled = true;
-    if (button.dataset.correct === 'true') button.classList.add('right-choice');
+    const correct = button.dataset.correct === 'true';
+    if (correct || button === selectedButton) {
+      button.classList.add(correct ? 'right-choice' : 'wrong-choice');
+      const verdict = document.createElement('span');
+      verdict.className = 'choice-verdict';
+      verdict.textContent = correct ? (good ? '正解 · あなたの選択' : '正解') : '不正解 · あなたの選択';
+      const answerText = button.getAttribute('aria-label') || button.textContent;
+      button.setAttribute('aria-label', verdict.textContent + '：' + answerText);
+      button.prepend(verdict);
+    }
   }
   const feedback = $('practice-answer');
   feedback.replaceChildren(document.createTextNode(item.answers ? (good ? '正解。' : '不正解。' + choice.reason + '　') + item.answers[0].text + '。' + item.answers[0].reason : good ? '正解。' : '選んだ式は「' + choice.record.title + '・' + choice.label + '」。正解は次の式です。'));
