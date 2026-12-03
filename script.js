@@ -188,6 +188,23 @@ const practiceItems = records.flatMap(record =>
     key: record.id + '/' + row.querySelector('strong').textContent
   }))
 );
+const scenarioItems = scenarios.map(([id,label,prompt,...pairs]) => {
+  const formula = practiceItems.find(item => item.record.id === id && item.label === label);
+  const answers = [];
+  for (let i = 0; i < pairs.length; i += 2) answers.push({text:pairs[i], reason:pairs[i+1]});
+  return {...formula, key:'case/' + id, prompt, answers};
+});
+const unitChecks = records.filter(r => r.category !== 'constants').map(record => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox'; input.checked = true; input.value = record.id;
+  input.addEventListener('change', preparePractice);
+  label.append(input, record.title); $('units').append(label);
+  return input;
+});
+for (const [id,value] of [['units-all',true],['units-none',false]]) {
+  $(id).onclick = () => { unitChecks.forEach(input => input.checked = value); preparePractice(); };
+}
 const reviewLog = stored.reviewLog || {};
 let missed = [];
 let answered = false;
@@ -196,7 +213,9 @@ let position = 0;
 let recalled = 0;
 function practicePool() {
   const pool = $('practice-source').value;
-  return practiceItems.filter(item =>
+  const units = new Set(unitChecks.filter(input => input.checked).map(input => input.value));
+  const bank = $('format').value === 'scenario' ? scenarioItems : practiceItems;
+  return bank.filter(item => units.has(item.record.id) && ($('course').value === 'all' || item.row.dataset.level === $('course').value) &&
     (subject === 'all' || item.record.category === subject) &&
     (pool !== 'weak' || weak.has(item.key)) &&
     (pool !== 'due' || reviewLog[item.key]?.due <= Date.now()) &&
@@ -212,7 +231,7 @@ function preparePractice() {
   const correct = history.reduce((sum, r) => sum + r.correct, 0);
   $('practice-stats').textContent = '累計 ' + correct + ' / ' + attempts + ' 問正解　苦手 ' + weak.size + ' 式';
   $('practice-progress').textContent = (subjects[subject]?.[0] || '全分野') + ' · 対象 ' + size + ' 式';
-  $('practice-question').textContent = size ? '公式名に合う式を選ぼう。' : 'この条件で出題できる公式はありません。';
+  $('practice-question').textContent = size ? ($('format').value === 'scenario' ? '問題文を読み、条件に合う答えを選ぼう。' : '公式名に合う式を選ぼう。') : 'この条件で出題できる公式はありません。';
   $('practice-start').hidden = !size;
   $('practice-start').textContent = limit + '問に挑戦';
   $('practice-options').replaceChildren();
@@ -236,7 +255,7 @@ function showPracticeItem() {
   answered = false;
   const item = round[position];
   $('practice-progress').textContent = (position + 1) + ' / ' + round.length + ' 問　' + subjects[item.record.category][0] + ' › ' + item.record.title;
-  $('practice-question').textContent = item.label + 'を表す式はどれ？';
+  $('practice-question').textContent = item.prompt || item.label + 'を表す式はどれ？';
   const options = $('practice-options');
   options.replaceChildren();
   const alternatives = shuffle(practiceItems).filter(other =>
@@ -249,12 +268,13 @@ function showPracticeItem() {
     if (choices.every(choice => choice.row.dataset.expression !== other.row.dataset.expression)) choices.push(other);
     if (choices.length === 4) break;
   }
-  for (const choice of shuffle(choices)) {
+  for (const choice of shuffle(item.answers || choices)) {
     const button = document.createElement('button');
-    button.setAttribute('aria-label', choice.row.dataset.expression);
-    button.append(choice.row.querySelector('math').cloneNode(true));
+    if (item.answers) button.textContent = choice.text;
+    else button.setAttribute('aria-label', choice.row.dataset.expression);
+    if (!item.answers) button.append(choice.row.querySelector('math').cloneNode(true));
     button.addEventListener('click', () => grade(item, choice));
-    button.dataset.correct = String(choice === item);
+    button.dataset.correct = String(choice === (item.answers?.[0] || item));
     options.append(button);
   }
   for (const id of ['practice-start','practice-answer','practice-next','practice-retry']) $(id).hidden = true;
@@ -263,7 +283,7 @@ function showPracticeItem() {
 function grade(item, choice) {
   if (answered) return;
   answered = true;
-  const good = item === choice;
+  const good = (item.answers?.[0] || item) === choice;
   const entry = reviewLog[item.key] || {attempts:0, correct:0, streak:0};
   entry.attempts++;
   if (good) {
@@ -280,8 +300,20 @@ function grade(item, choice) {
     if (button.dataset.correct === 'true') button.classList.add('right-choice');
   }
   const feedback = $('practice-answer');
-  feedback.replaceChildren(document.createTextNode(good ? '正解。' : '選んだ式は「' + choice.record.title + '・' + choice.label + '」。正解は次の式です。'));
+  feedback.replaceChildren(document.createTextNode(item.answers ? (good ? '正解。' : '不正解。' + choice.reason + '　') + item.answers[0].text + '。' + item.answers[0].reason : good ? '正解。' : '選んだ式は「' + choice.record.title + '・' + choice.label + '」。正解は次の式です。'));
   feedback.append(item.row.querySelector('.equation').cloneNode(true));
+  for (const [caption, source] of [
+    ['この単元の例題', item.record.card.querySelector('.example')],
+    ['この単元の導出', document.querySelectorAll('.derivation')[records.indexOf(item.record)]]
+  ]) {
+    const button = document.createElement('button'); button.textContent = caption;
+    button.onclick = () => {
+      const dialog = $('study-dialog');
+      const copy = source.cloneNode(true); if (copy.tagName === 'DETAILS') copy.open = true;
+      $('study-content').replaceChildren(copy); dialog.showModal();
+    };
+    feedback.append(button);
+  }
   feedback.hidden = false;
   $('practice-next').textContent = position + 1 < round.length ? '次の問題' : '結果を見る';
   $('practice-next').hidden = false;
@@ -289,7 +321,7 @@ function grade(item, choice) {
 }
 $('practice-start').addEventListener('click', () => begin(practicePool()));
 $('practice-retry').addEventListener('click', () => begin(missed));
-for (const id of ['practice-size','practice-source']) $(id).addEventListener('change', preparePractice);
+for (const id of ['practice-size','practice-source','course','format']) $(id).addEventListener('change', preparePractice);
 $('practice-next').addEventListener('click', () => {
   if (++position < round.length) return showPracticeItem();
   preparePractice();

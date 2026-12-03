@@ -39,9 +39,11 @@ for subject, heading, body in re.findall(
     </header>
     <main class="reference-main">
         <h1 class="page-title">公式一覧</h1>
+        <label>学習範囲 <select id="course"><option value="all">すべて</option><option value="basic">物理基礎</option><option value="physics">物理</option><option value="advanced">発展</option></select></label>
         <nav class="reference-nav" aria-label="分野別目次">{''.join(links)}</nav>
 {chr(10).join(sections)}
     </main>
+<script src="reference.js"></script>
 </body>
 </html>
 """, encoding="utf-8")
